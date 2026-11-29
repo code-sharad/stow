@@ -1,4 +1,4 @@
-import { ArrowDownToLine, ShieldCheck } from 'lucide-react';
+import { ArrowDownToLine } from 'lucide-react';
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { pendingRestoreOps } from '../../core/db/repo';
 import type { Id, Stack } from '../../core/domain/types';
@@ -16,12 +16,38 @@ import { BulkBar, parseRoute, Rail, type Route, routeHash, StatusBar, TopBar } f
 import { StackList } from './StackList';
 import { TrashPage } from './TrashPage';
 
+const PREVIEW_ROWS = [
+  { title: 'Design references for a quiet shelf', domain: 'are.na' },
+  { title: 'Notes on building small tools', domain: 'robinrendle.com' },
+  { title: 'A field guide to type scales', domain: 'practicaltypography.com' },
+  { title: 'The case for local-first software', domain: 'inkandswitch.com' },
+];
+
+function WelcomePreview(): ReactNode {
+  return (
+    <div className="welcome-preview">
+      <div className="welcome-preview-card" aria-hidden="true">
+        <div className="wp-head">
+          <span className="wp-spine" />
+          <span className="wp-title">Reading list</span>
+          <span className="wp-meta">4 pages · today</span>
+        </div>
+        {PREVIEW_ROWS.map((row) => (
+          <div className="wp-row" key={row.domain}>
+            <span className="wp-fav">{row.domain.slice(0, 1)}</span>
+            <span className="wp-row-title">{row.title}</span>
+            <span className="wp-domain">{row.domain}</span>
+          </div>
+        ))}
+      </div>
+      <p className="welcome-preview-note">{t('welcomePreviewNote')}</p>
+    </div>
+  );
+}
+
 function WelcomePage({ onStow }: { onStow: () => void }): ReactNode {
   return (
     <div className="welcome">
-      <p className="welcome-kicker">
-        <span aria-hidden="true">❯</span> stow --welcome
-      </p>
       <h1>{t('welcomeTitle')}</h1>
       <p className="welcome-lede">{t('welcomeBody')}</p>
       <ol className="welcome-steps">
@@ -43,9 +69,7 @@ function WelcomePage({ onStow }: { onStow: () => void }): ReactNode {
           <ArrowDownToLine size={16} /> {t('stowWindow')}
         </Button>
       </div>
-      <p className="welcome-privacy">
-        <ShieldCheck size={14} /> {t('localOnly')}
-      </p>
+      <WelcomePreview />
     </div>
   );
 }
@@ -258,7 +282,10 @@ export function LibraryApp(): ReactNode {
                   )}
                   <p className="muted">
                     {matches
-                      ? t('searchStatus', { n: matches.size, m: visibleStacks.length })
+                      ? t('searchStatus', {
+                          n: matches.size,
+                          m: visibleStacks.length,
+                        })
                       : null}
                   </p>
                 </div>
@@ -348,12 +375,7 @@ export function LibraryApp(): ReactNode {
           navigate({ name: 'stack', id });
         }}
       />
-      <StatusBar
-        route={route}
-        stackCount={stacks.length}
-        tabTotal={total}
-        selected={selectedIds.length}
-      />
+      <StatusBar stackCount={stacks.length} tabTotal={total} selected={selectedIds.length} />
       <ToastHost />
     </div>
   );

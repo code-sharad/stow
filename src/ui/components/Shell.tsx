@@ -7,7 +7,6 @@ import {
   Pin,
   Search,
   Settings2,
-  ShieldCheck,
   Trash2,
   X,
 } from 'lucide-react';
@@ -60,7 +59,6 @@ function Brand(): ReactNode {
     <div className="brand">
       <img className="brand-mark" src="/icon/128.png" alt="" width={20} height={20} />
       <span className="brand-name">stow</span>
-      <span className="brand-path">v{chrome.runtime.getManifest().version}</span>
     </div>
   );
 }
@@ -83,7 +81,7 @@ export function Rail({
   return (
     <aside className="rail" aria-label="Library">
       <div className="rail-group">
-        <div className="rail-label">views</div>
+        <div className="rail-label">{t('views')}</div>
         <nav>
           <button
             type="button"
@@ -152,10 +150,6 @@ export function Rail({
           <Settings2 size={16} />
           <span>{t('settings')}</span>
         </button>
-        <div className="privacy-line">
-          <ShieldCheck size={13} />
-          <span>{t('localOnly')}</span>
-        </div>
       </div>
     </aside>
   );
@@ -254,22 +248,17 @@ export function TopBar({
 }
 
 export function StatusBar({
-  route,
   stackCount,
   tabTotal,
   selected,
 }: {
-  route: Route;
   stackCount: number;
   tabTotal: number;
   selected: number;
 }): ReactNode {
-  const view = route.name === 'stack' ? 'stack' : route.name === 'all' ? 'library' : route.name;
   return (
     <footer className="statusbar">
-      <span className="status-mode">local</span>
-      <span className="status-item">~/{view}</span>
-      <span className="status-sep">·</span>
+      <span className="status-mode">{t('statusLocal')}</span>
       <span className="status-item">
         {stackCount} {t('stackUnits')}
       </span>
@@ -279,13 +268,10 @@ export function StatusBar({
       ) : null}
       <span className="spacer" />
       <span className="status-hint">
-        <kbd>/</kbd> search
+        <kbd>/</kbd> {t('statusSearch')}
       </span>
       <span className="status-hint">
-        <kbd>ctrl k</kbd> commands
-      </span>
-      <span className="status-hint">
-        <kbd>esc</kbd> clear
+        <kbd>ctrl k</kbd> {t('statusCommands')}
       </span>
     </footer>
   );
@@ -306,7 +292,7 @@ export function BulkBar({
     <section className="bulk-bar" aria-label={t('selected', { n: selected.length })}>
       <span className="bulk-count">{t('selected', { n: selected.length })}</span>
       <Button variant="ghost" onClick={() => void restoreTabs(selected, { by: 'selection' })}>
-        <ArchiveRestore size={15} /> {t('restore')}
+        <ArchiveRestore size={16} /> {t('restore')}
       </Button>
       <Button
         variant="ghost"
@@ -315,16 +301,16 @@ export function BulkBar({
         {t('restoreInNewWindow')}
       </Button>
       <Button variant="ghost" onClick={onMove} disabled={stacks.length < 2}>
-        <FolderInput size={15} /> {t('moveTo')}
+        <FolderInput size={16} /> {t('moveTo')}
       </Button>
       <Button variant="ghost" onClick={() => void groupSelection()}>
-        <Layers size={15} /> {t('groupSelection')}
+        <Layers size={16} /> {t('groupSelection')}
       </Button>
       <Button variant="ghost" onClick={() => void deleteTabs(selected)}>
-        <Trash2 size={15} /> {t('delete')}
+        <Trash2 size={16} /> {t('delete')}
       </Button>
       <IconButton label={t('clear')} onClick={onClear}>
-        <X size={15} />
+        <X size={16} />
       </IconButton>
     </section>
   );
