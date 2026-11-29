@@ -12,6 +12,20 @@
   and `#switch` anchors, their nav and footer links, and the `.privacy-*` styles. The page is now
   hero, benefits, how, features, questions, closing. The header nav points at `questions` in their
   place.
+- The Library reads as a card catalogue rather than a terminal: prompt glyphs, uppercase tracked
+  labels, the `~/library` status path and the `esc` key hint are gone, headings and buttons use
+  weight 500, and labels are sentence case in the interface font.
+- Every list header shows its colour as a 3px spine, so saved lists are scannable by colour the
+  way tabs are in the browser.
+- One neutral surface ramp replaces the separate sheet and raised tints; menus, dialogs, toasts
+  and the palette no longer stack black drop shadows.
+- Icons use one 16px size and 1.5 stroke (list and tab actions, menus, popup). `.rail-label` and
+  status text now sit at the 12.5/13.5 steps instead of ad-hoc sizes.
+- An empty library shows a real saved list instead of a description, and the first-run copy is
+  shorter.
+- The repeated "Local only" labels are gone from the sidebar, first-run panel, and popup footer.
+  The privacy statement stays once, in Settings, where it explains what is stored.
+- The shell uses `100dvh`, so mobile browser chrome no longer clips the status bar.
 
 ## 0.1.2 — 2026-11-28
 

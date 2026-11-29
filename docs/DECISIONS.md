@@ -79,6 +79,8 @@ Append-only. Newest at the bottom.
   titles, and matches the tool the audience already lives in. Behaviour, route structure, and
   accessibility requirements from `04-design-system-and-ui.md` still apply; its Paper/Sheet
   visual sections are superseded.
+- **Superseded in part:** the 2026-11-29 entry keeps this geometry but removes the prompt glyphs,
+  monospace interface labels and key-hint status bar as decoration.
 
 ## 2026-11-22 — Landing page is static, dependency-free, and uses real captures
 
@@ -116,6 +118,23 @@ Append-only. Newest at the bottom.
   old importers honest and lets the importer tell the user when a file could not carry those fields.
   Confirming settings prevents a stranger's backup from turning retention or scheduled downloads
   into destructive defaults.
+
+## 2026-11-29 — The library reads as a card catalogue, not a terminal
+
+- **Decision:** Keep the console geometry (near-black canvas, 1px rules, square corners, dense
+  rows, no shadows) but drop its decorative chrome: the `❯`, `#`, `/` and `//` prompt glyphs, the
+  `v{version}` and `popup` badges, uppercase tracked labels, `700` weights, the `~/library` status
+  path, the `esc` hint, and the two-ramp surface pair. Labels are sentence case in Inter, every
+  icon comes from one 16px/1.5 set, and saved lists show their colour as a 3px spine on the header,
+  with the folder-tab metaphor that the earlier Paper/Sheet cut described.
+- **Alternatives:** Keep the terminal chrome and polish only spacing; restore the Paper/Sheet
+  system outright; add a third theme.
+- **Reason:** The terminal decoration said "developer tool" without carrying information the user
+  acts on, and it competed with the two things that do: tab titles and list colour. The shelf
+  metaphor is what the product actually is (a saved list is a folder you reopen), so the colour
+  spine earns its space. Density and rules stay because they help scanning hundreds of titles.
+  Repeating "Local only" under every view was the same kind of decoration, so one privacy
+  statement in Settings now carries it.
 
 ## 2026-11-26 — Existing backup alarms survive boot
 

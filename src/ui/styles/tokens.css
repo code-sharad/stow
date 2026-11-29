@@ -3,8 +3,8 @@
 
   /* OpenCode console palette: near-black canvas, flat slabs, one lavender accent. */
   --canvas: #0c0c0c;
-  --sheet: #202020;
-  --raised: #252225;
+  --sheet: #1c1b1d;
+  --raised: #232124;
   --scrim: rgb(0 0 0 / 0.72);
 
   --line: #333033;
@@ -121,7 +121,10 @@
   --z-toast: 70;
   --z-drag: 80;
 
-  --rail-w: 220px;
+  --rail-w: 248px;
+  /* Signature: the colour spine of a saved list, seen in the rail and on each
+     list header. One width, one meaning. */
+  --spine-w: 3px;
   /* Reading column geometry, mirrored by the topbar so a control can line up
      with the page title's text edge. */
   --reading-max: 860px;

@@ -38,7 +38,6 @@ export function PopupApp(): ReactNode {
       <div className="popup-head">
         <img className="brand-mark" src="/icon/128.png" alt="" width={20} height={20} />
         <strong>stow</strong>
-        <span className="popup-mode">popup</span>
         <span className="spacer" />
         <button
           type="button"
@@ -86,7 +85,7 @@ export function PopupApp(): ReactNode {
                   window.setTimeout(() => window.close(), 150);
                 }}
               >
-                <ArchiveRestore size={14} />
+                <ArchiveRestore size={16} />
               </button>
             </div>
           );
@@ -94,10 +93,9 @@ export function PopupApp(): ReactNode {
         {stacks.length === 0 ? <p className="muted small">{t('nothingStowed')}</p> : null}
       </div>
       <div className="popup-foot">
-        <span className="meta">{t('localOnly')}</span>
         <span className="spacer" />
         <button type="button" className="link-button" onClick={() => openLibrary()}>
-          {t('openLibrary')} <ExternalLink size={12} />
+          {t('openLibrary')} <ExternalLink size={14} />
         </button>
       </div>
       <ToastHost />

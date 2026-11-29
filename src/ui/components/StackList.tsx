@@ -118,6 +118,11 @@ function StackHeader({
     <div
       className={`stack-head${stack.pinned ? ' is-pinned' : ''}${lastStow.includes(stack.id) ? ' is-fresh' : ''}`}
     >
+      <span
+        className="spine"
+        aria-hidden="true"
+        style={{ background: `var(--grp-${stack.color})` }}
+      />
       <CheckBox
         checked={allSelected}
         indeterminate={someSelected}
@@ -131,9 +136,8 @@ function StackHeader({
         aria-label={open ? t('collapseStack') : t('expandStack')}
         onClick={() => void toggleCollapsed(stack)}
       >
-        {open ? <ChevronDown size={15} /> : <ChevronRight size={15} />}
+        {open ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
       </button>
-      <span className="spine" aria-hidden="true" />
       <div className="stack-title-wrap">
         {editing ? (
           <input
@@ -177,9 +181,9 @@ function StackHeader({
           </button>
         )}
         {stack.locked ? (
-          <Lock size={12} className="stack-lock" aria-label={t('lockStack')} />
+          <Lock size={14} className="stack-lock" aria-label={t('lockStack')} />
         ) : null}
-        {stack.pinned ? <Pin size={12} className="stack-pin" aria-label={t('pinStack')} /> : null}
+        {stack.pinned ? <Pin size={14} className="stack-pin" aria-label={t('pinStack')} /> : null}
       </div>
       <span className="stack-meta">
         <span>{tabCount(tabs.length)}</span>
@@ -200,7 +204,7 @@ function StackHeader({
           }
           disabled={tabs.length === 0}
         >
-          <ArchiveRestore size={14} />
+          <ArchiveRestore size={16} />
           <span>{t('restoreAll')}</span>
         </button>
         <IconButton
@@ -291,7 +295,11 @@ function TabRow({
       }}
       onAuxClick={(event) => {
         if (event.button === 1)
-          void restoreTabs([tab.id], { background: true, by: 'tab', invertRemove: true });
+          void restoreTabs([tab.id], {
+            background: true,
+            by: 'tab',
+            invertRemove: true,
+          });
       }}
       onKeyDown={onKeyDown}
       onContextMenu={(event) => {
@@ -317,7 +325,7 @@ function TabRow({
             void copyTabLink(tab);
           }}
         >
-          <Copy size={13} />
+          <Copy size={16} />
         </IconButton>
         <IconButton
           label={t('open')}
@@ -326,7 +334,7 @@ function TabRow({
             void restoreTabs([tab.id], { by: 'tab', invertRemove: true });
           }}
         >
-          <ExternalLink size={13} />
+          <ExternalLink size={16} />
         </IconButton>
         <IconButton
           className="tab-delete"
@@ -336,7 +344,7 @@ function TabRow({
             void deleteTabs([tab.id]);
           }}
         >
-          <X size={14} />
+          <X size={16} />
         </IconButton>
       </div>
     </div>
@@ -360,7 +368,10 @@ export function StackList({
 }): ReactNode {
   const density = useSettings((state) => state.settings?.density ?? 'comfortable');
   const [menu, setMenu] = useState<MenuState | null>(null);
-  const [renaming, setRenaming] = useState<{ stack: Stack; draft: string } | null>(null);
+  const [renaming, setRenaming] = useState<{
+    stack: Stack;
+    draft: string;
+  } | null>(null);
 
   const rows = useMemo(() => {
     const out: Row[] = [];
@@ -411,7 +422,12 @@ export function StackList({
   }, [rows, focusedId, setFocused]);
 
   const openMenu = (event: React.MouseEvent, stack: Stack, tab?: SavedTab): void => {
-    setMenu({ x: event.clientX, y: event.clientY, stack, ...(tab ? { tab } : {}) });
+    setMenu({
+      x: event.clientX,
+      y: event.clientY,
+      stack,
+      ...(tab ? { tab } : {}),
+    });
   };
 
   const otherStacks = useLibrary((state) => state.stacks);
@@ -425,14 +441,17 @@ export function StackList({
       {
         id: 'restore',
         label: tab ? t('open') : t('restoreAll'),
-        icon: <ArchiveRestore size={15} />,
+        icon: <ArchiveRestore size={16} />,
         onSelect: () =>
-          void restoreTabs(ids, { by: 'tab', ...(tab ? { invertRemove: true } : {}) }),
+          void restoreTabs(ids, {
+            by: 'tab',
+            ...(tab ? { invertRemove: true } : {}),
+          }),
       },
       {
         id: 'restore-new',
         label: t('restoreInNewWindow'),
-        icon: <ArchiveRestore size={15} />,
+        icon: <ArchiveRestore size={16} />,
         onSelect: () =>
           void restoreTabs(ids, {
             by: 'tab',
@@ -445,59 +464,59 @@ export function StackList({
       base.push({
         id: 'copy',
         label: t('copyLink'),
-        icon: <Copy size={15} />,
+        icon: <Copy size={16} />,
         onSelect: () => void copyTabLink(tab),
       });
     }
     base.push({
       id: 'move',
       label: t('moveTo'),
-      icon: <FolderInput size={15} />,
+      icon: <FolderInput size={16} />,
       onSelect: () => onMoveRequest(ids),
       separatorBefore: true,
     });
     base.push({
       id: 'copy-md',
       label: t('copyAsMarkdown'),
-      icon: <FileText size={15} />,
+      icon: <FileText size={16} />,
       onSelect: () => void copyStack(stack, tabs, 'markdown'),
     });
     base.push({
       id: 'copy-text',
       label: t('copyAsText'),
-      icon: <FileText size={15} />,
+      icon: <FileText size={16} />,
       onSelect: () => void copyStack(stack, tabs, 'text'),
     });
     base.push({
       id: 'export',
       label: t('exportStack'),
-      icon: <Download size={15} />,
+      icon: <Download size={16} />,
       onSelect: () => exportStack(stack, tabs),
     });
     if (!tab) {
       base.push({
         id: 'rename',
         label: t('rename'),
-        icon: <Pencil size={15} />,
+        icon: <Pencil size={16} />,
         onSelect: () => setRenaming({ stack, draft: stack.title }),
         separatorBefore: true,
       });
       base.push({
         id: 'pin',
         label: stack.pinned ? t('unpinStack') : t('pinStack'),
-        icon: stack.pinned ? <PinOff size={15} /> : <Pin size={15} />,
+        icon: stack.pinned ? <PinOff size={16} /> : <Pin size={16} />,
         onSelect: () => void togglePin(stack),
       });
       base.push({
         id: 'lock',
         label: stack.locked ? t('unlockStack') : t('lockStack'),
-        icon: stack.locked ? <LockOpen size={15} /> : <Lock size={15} />,
+        icon: stack.locked ? <LockOpen size={16} /> : <Lock size={16} />,
         onSelect: () => void toggleLock(stack),
       });
       base.push({
         id: 'top',
         label: t('moveToTop'),
-        icon: <ArrowUp size={15} />,
+        icon: <ArrowUp size={16} />,
         onSelect: () => {
           const first = otherStacks.find((candidate) => candidate.id !== stack.id);
           if (first) void reorder(stack, first.id);
@@ -506,19 +525,19 @@ export function StackList({
       base.push({
         id: 'bottom',
         label: t('moveToBottom'),
-        icon: <ArrowDown size={15} />,
+        icon: <ArrowDown size={16} />,
         onSelect: () => void reorder(stack, null),
       });
       base.push({
         id: 'dedupe',
         label: t('removeDuplicates'),
-        icon: <Eraser size={15} />,
+        icon: <Eraser size={16} />,
         onSelect: () => void dedupe(stack),
       });
       base.push({
         id: 'delete',
         label: t('deleteStack'),
-        icon: <Trash2 size={15} />,
+        icon: <Trash2 size={16} />,
         danger: true,
         separatorBefore: true,
         disabled: stack.locked,
@@ -528,7 +547,7 @@ export function StackList({
       base.push({
         id: 'delete-tab',
         label: t('delete'),
-        icon: <Trash2 size={15} />,
+        icon: <Trash2 size={16} />,
         danger: true,
         separatorBefore: true,
         onSelect: () => void deleteTabs([tab.id]),
