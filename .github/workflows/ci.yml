@@ -28,11 +28,11 @@ jobs:
       - run: pnpm build
       - run: pnpm build:firefox
       - run: pnpm check:firefox-manifest
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: chrome-mv3
           path: .output/chrome-mv3
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: firefox-mv3
           path: .output/firefox-mv3
