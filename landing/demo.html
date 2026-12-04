@@ -196,7 +196,7 @@
       }
     </style>
     <link rel="icon" href="assets/favicon.png" sizes="32x32" type="image/png" />
-    <link rel="stylesheet" href="hero-demo.css?v=4" />
+    <link rel="stylesheet" href="hero-demo.css?v=5" />
   </head>
   <body class="js">
     <div class="wrap">
@@ -282,7 +282,7 @@
     </div>
 
     <script type="module">
-      import { mountStowDemo } from './hero-demo.js?v=4';
+      import { mountStowDemo } from './hero-demo.js?v=5';
 
       const host = document.getElementById('stage');
       const seek = document.getElementById('seek');
@@ -296,7 +296,7 @@
       let loops = 0;
 
       const demo = mountStowDemo(host, {
-        autoplay: true,
+        autoplay: false,
         loop: true,
         theme: 'auto',
         speed: 1,
@@ -311,25 +311,25 @@
       const clock = (t) => `${t.toFixed(2)} / ${total.toFixed(2)}`;
 
       const setPlayingLabel = () => {
-        toggle.textContent = demo.isPlaying?.() ? 'Pause' : 'Play';
+        const label = demo.wantsPlayback() ? 'Pause' : 'Play';
+        if (toggle.textContent !== label) toggle.textContent = label;
       };
       setPlayingLabel();
       if (reduced) {
-        toggle.textContent = 'Play (reduced motion)';
-        note.innerHTML =
-          '<strong>Reduced motion:</strong> the demo is showing the final frame. Play starts the full animation.';
+        note.textContent = 'Reduced motion is on. Press Play to watch the animation.';
       }
 
       const update = () => {
         const t = demo.getTime();
         if (!dragging && document.activeElement !== seek) seek.value = String(t);
         time.textContent = clock(t);
+        setPlayingLabel();
       };
       setInterval(update, 80);
       update();
 
       toggle.addEventListener('click', () => {
-        if (demo.isPlaying()) demo.pause();
+        if (demo.wantsPlayback()) demo.pause();
         else demo.play();
         setPlayingLabel();
       });

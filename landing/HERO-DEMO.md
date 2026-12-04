@@ -38,8 +38,8 @@ recognise their own browser before they are shown a library:
 
 ```html
 <!-- once per page, after styles.css -->
-<link rel="stylesheet" href="hero-demo.css?v=4" />
-<script type="module" src="hero-demo.js?v=4"></script>
+<link rel="stylesheet" href="hero-demo.css?v=5" />
+<script type="module" src="hero-demo.js?v=5"></script>
 
 <!-- where the demo goes; .hero-shot is the landing figure -->
 <figure class="hero-shot hero-shot--demo">
@@ -57,10 +57,9 @@ recognise their own browser before they are shown a library:
 ```
 
 `[data-stow-demo]` mounts automatically unless it also has `data-manual`. The host reserves its
-aspect ratio, so there is no layout shift. The fallback `<picture>` is hidden as soon as `.js` is on
-`<html>` (the landing already does this), except on `file://`, where the inline `.is-file` class
-keeps it visible and shows the “serve over HTTP” note; the poster is the demo’s own opening frame
-(captured at 1.6s), so the still and the first second of the loop show the same thing. Put the demo
+aspect ratio, so there is no layout shift. The fallback `<picture>` stays visible until the module replaces it with the live stage.
+On `file://`, the inline `.is-file` class shows the “serve over HTTP” note beside the poster.
+The poster is the demo’s opening frame captured at 1.6s. Put the demo
 inside a positioned container; the host is `position: relative` and clips the scaled 1280×720
 surface.
 
@@ -86,7 +85,7 @@ demo.destroy();
 
 The same mount is available as `window.StowHeroDemo.mount(host, options)`. The instance is also at
 `host.__stowDemo`. The demo pauses when it scrolls out of view (`IntersectionObserver`) and when the
-tab is hidden, and it waits for `document.fonts.ready` before autoplay. Under
+tab is hidden, and it redraws the current frame when fonts finish loading. A manual pause stays in effect when the demo re-enters the viewport. Under
 `prefers-reduced-motion: reduce` it renders the still frame at **1.6s** (forty tabs, the counter,
 the first caption) and reports `isPlaying() === false`; the demo page has an explicit play override.
 

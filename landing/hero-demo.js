@@ -666,6 +666,7 @@ export function mountStowDemo(host, options = {}) {
     speed: opts.speed > 0 ? opts.speed : 1,
     loop: opts.loop !== false,
     visible: false,
+    wantsPlayback: autoplay,
     staticFrame: false,
     focus: false,
     typed: -1,
@@ -848,35 +849,53 @@ export function mountStowDemo(host, options = {}) {
     if (finished) {
       state.playing = false;
       state.done = true;
+      state.wantsPlayback = false;
       if (typeof opts.onComplete === 'function') opts.onComplete({ time: DURATION, loops: 1 });
       return;
     }
     state.raf = requestAnimationFrame(tick);
   }
 
-  function play() {
-    if (state.playing || state.staticFrame) return;
-    if (state.done && !state.loop) return;
+  function syncPlayback() {
+    if (!state.wantsPlayback || state.staticFrame || !state.visible || document.hidden) {
+      stopPlayback();
+      return;
+    }
+    if (state.playing) return;
     state.playing = true;
     state.last = 0;
     if (!state.raf) state.raf = requestAnimationFrame(tick);
   }
 
-  function pause() {
+  function stopPlayback() {
     state.playing = false;
     if (state.raf) cancelAnimationFrame(state.raf);
     state.raf = 0;
   }
 
+  function play() {
+    if (state.done) seek(0);
+    state.wantsPlayback = true;
+    state.staticFrame = false;
+    delete root.dataset.static;
+    syncPlayback();
+  }
+
+  function pause() {
+    state.wantsPlayback = false;
+    stopPlayback();
+  }
+
   function seek(t) {
     pause();
+    state.done = false;
     state.t = ((Number(t) % DURATION) + DURATION) % DURATION;
     render(state.t);
   }
 
   function staticFrame() {
     state.staticFrame = true;
-    pause();
+    stopPlayback();
     root.dataset.static = 'true';
     state.t = STATIC_AT;
     render(STATIC_AT);
@@ -890,11 +909,7 @@ export function mountStowDemo(host, options = {}) {
     (entries) => {
       for (const entry of entries) {
         state.visible = entry.isIntersecting;
-        if (state.visible) {
-          if (autoplay && !state.staticFrame) play();
-        } else if (state.playing) {
-          pause();
-        }
+        syncPlayback();
       }
     },
     { threshold: 0.02 },
@@ -906,9 +921,14 @@ export function mountStowDemo(host, options = {}) {
 
   const onReducedChange = () => {
     if (reducedQuery.matches) staticFrame();
-    else if (autoplay) play();
+    else {
+      state.staticFrame = false;
+      delete root.dataset.static;
+      syncPlayback();
+    }
   };
   reducedQuery.addEventListener('change', onReducedChange);
+  document.addEventListener('visibilitychange', syncPlayback);
 
   const mo = new MutationObserver(() => {
     if (followsPage) root.dataset.theme = pageTheme();
@@ -923,6 +943,7 @@ export function mountStowDemo(host, options = {}) {
     seek,
     getTime: () => state.t,
     isPlaying: () => state.playing,
+    wantsPlayback: () => state.wantsPlayback,
     duration: DURATION,
     setSpeed(value) {
       state.speed = value > 0 ? value : 1;
@@ -940,6 +961,7 @@ export function mountStowDemo(host, options = {}) {
       ro.disconnect();
       mo.disconnect();
       reducedQuery.removeEventListener('change', onReducedChange);
+      document.removeEventListener('visibilitychange', syncPlayback);
       delete host.__stowDemo;
       host.innerHTML = '';
     },
@@ -950,7 +972,24 @@ export function mountStowDemo(host, options = {}) {
 }
 
 function autoMount() {
-  for (const host of document.querySelectorAll('[data-stow-demo]')) mountStowDemo(host);
+  for (const host of document.querySelectorAll('[data-stow-demo]:not([data-manual])')) {
+    const demo = mountStowDemo(host);
+    const toggle = host.parentElement.querySelector('[data-demo-toggle]');
+    if (!toggle) continue;
+
+    const reduced = window.matchMedia(REDUCED_QUERY);
+    const updateToggle = () => {
+      toggle.hidden = reduced.matches;
+      toggle.textContent = demo.wantsPlayback() ? 'Pause demo' : 'Play demo';
+    };
+    toggle.addEventListener('click', () => {
+      if (demo.wantsPlayback()) demo.pause();
+      else demo.play();
+      updateToggle();
+    });
+    reduced.addEventListener('change', updateToggle);
+    updateToggle();
+  }
 }
 
 if (document.readyState === 'loading') {

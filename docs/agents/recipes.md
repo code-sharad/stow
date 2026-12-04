@@ -107,3 +107,11 @@ Verify: `pnpm test -- src/services/backup.test.ts src/core/db/backup.test.ts`, t
 5. Do not create tags, releases, or store submissions unless the user explicitly asked.
 
 Verify: `pnpm check:release-version`, `pnpm verify`, `pnpm verify:e2e`.
+
+
+## Update the public landing page
+
+Edit the static page in `landing/index.html` and `landing/styles.css`. The live hero and the
+standalone player in `landing/demo.html` share `landing/hero-demo.js` and `landing/hero-demo.css`.
+The screenshot walkthrough uses the pinned-chapters module under `landing/assets/moments/`.
+Run `pnpm check:landing` for responsive layout, accessibility, SEO, and playback checks.
