@@ -174,3 +174,11 @@ Append-only. Newest at the bottom.
 - **Alternatives:** Store page URLs and fetch icons later; add host permissions for favicons.
 - **Reason:** Firefox has no `_favicon/` endpoint, and fetching icons from sites would break the
   no-network promise. Capturing the URL the browser already resolved keeps both platforms offline.
+
+
+## Keep the landing demo playable and the walkthrough readable at rest
+
+The landing page reuses its live tab-saving demo and real extension screenshots. The demo has a
+pause control that holds its position when scrolled offscreen. The screenshot walkthrough pins
+only on larger screens with motion enabled. Smaller screens, reduced-motion users, and browsers
+without JavaScript get the same steps in document order.

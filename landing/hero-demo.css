@@ -25,12 +25,6 @@
   object-position: top left;
 }
 
-/* JS never flashes the old screenshot: the no-JS fallback is hidden by the
-   inline .js class in the landing head, not by the module's timing. */
-.js .hero-demo__fallback {
-  display: none;
-}
-
 /* Chrome blocks module scripts from file://. Keep the library still visible
    there and explain why the animation is not playing. */
 .is-file .hero-demo__fallback {
