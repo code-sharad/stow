@@ -2,20 +2,20 @@
  * Stow hero demo — a code-only, 12s looping screen recording.
  *
  * The story, in one breath: forty tabs are open and three of them are being used.
- * One click stows the window, the strip drains into the toolbar icon, and the
+ * The popup stows the window, the strip drains into the toolbar icon, and the
  * library opens with everything kept. A search finds the same trip tab across two
  * lists, and Restore all brings the Trip list back into a clean strip.
  *
  * Everything is a single 1280×720 stage (a 440×550 crop on phones) transformed
  * with one CSS transform per frame, so the whole loop is compositor work: no
- * video, no runtime images (only the real 32px icon as a data URI), no layout
+ * video, real extension frames, no layout
  * thrash. Every beat is a function of `t`, and beat 7 fades a static duplicate of
  * frame zero over the stage so the 12s loop seam is pixel-identical.
  */
-const ICON_32 = 'data:image/png;base64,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';
+const STOW_ICON = new URL('./assets/icon.png?v=2', import.meta.url).href;
 /* ---------- content: forty everyday tabs in three lists ---------- */
 
-const LISTS = [
+export const LISTS = [
   {
     name: 'Trip',
     color: 'var(--sd-blue)',
@@ -79,7 +79,6 @@ const LISTS = [
 const TRIP_TABS = LISTS[0].tabs.map((tab) => ({ ...tab, color: LISTS[0].color }));
 const MESS_TABS = LISTS.flatMap((list) => list.tabs.map((tab) => ({ ...tab, color: list.color })));
 const TOTAL_TABS = MESS_TABS.length;
-const LAYER_RESULT = [LISTS[0].tabs[0], LISTS[1].tabs[4]];
 
 /* ---------- timeline (seconds) ---------- */
 
@@ -88,9 +87,8 @@ const STATIC_AT = 1.6;
 const MOBILE_QUERY = '(max-width: 1024px)';
 const REDUCED_QUERY = '(prefers-reduced-motion: reduce)';
 const T_CUT = 5; // hard cut from the browser into the library
-const STAGGER_MESS = 0.026;
+const STAGGER_MESS = 0.018;
 const STAGGER_RESTORE = 0.05;
-const QUERY = 'flights';
 
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const seg = (t, start, end) => clamp((t - start) / (end - start));
@@ -111,19 +109,8 @@ const IC = {
   puzzle: svg('<path d="M3 3h3.5a1.5 1.5 0 1 1 3 0H13v3.5a1.5 1.5 0 1 0 0 3V13H3V3Z"/>'),
   menu: svg('<path d="M2.5 5h11M2.5 8h11M2.5 11h11"/>'),
   lock: svg('<rect x="3.5" y="7" width="9" height="6" rx="1.5"/><path d="M5.5 7V5.5a2.5 2.5 0 0 1 5 0V7"/>', 14),
-  chev: svg('<path d="M4 6.5 8 10l4-3.5"/>'),
-  chevRight: svg('<path d="M6.5 4 10 8l-3.5 4"/>'),
   plus: svg('<path d="M8 3.5v9M3.5 8h9"/>'),
-  layers: svg('<path d="M8 2.5 14 6l-6 3.5L2 6l6-3.5Z"/><path d="M2.5 9.5 8 12.7l5.5-3.2"/>'),
-  pin: svg('<path d="M9.5 2.5 13.5 6.5l-1.6.5-2.4 2.4-.4 2.6-3.8-3.8 2.6-.4L10.3 5.4l-.8-2.9Z"/>'),
-  trash: svg('<path d="M3.5 5h9M6.5 5V3.5h3V5M5 5l.6 8h4.8L11 5"/>'),
-  settings: svg('<circle cx="8" cy="8" r="2"/><path d="M8 2v1.6M8 12.4V14M2 8h1.6M12.4 8H14M3.8 3.8l1.1 1.1M11.1 11.1l1.1 1.1M12.2 3.8l-1.1 1.1M4.9 11.1l-1.1 1.1"/>'),
-  shield: svg('<path d="M8 2.2 13 4v4.2c0 3-2.1 5-5 5.6-2.9-.6-5-2.6-5-5.6V4l5-1.8Z"/>'),
-  arrowDown: svg('<path d="M8 3v9M4.5 8.5 8 12l3.5-3.5"/>'),
   search: svg('<circle cx="7" cy="7" r="4"/><path d="M10 10l3.5 3.5"/>'),
-  ellipsis: svg('<circle cx="3.5" cy="8" r="1"/><circle cx="8" cy="8" r="1"/><circle cx="12.5" cy="8" r="1"/>'),
-  copy: svg('<rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5v-2h-8v8h2"/>'),
-  external: svg('<path d="M9 3h4v4M13 3 7.5 8.5"/><path d="M11.5 9.5V13H3V4.5h3.5"/>'),
   x: svg('<path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>', 12),
 };
 
@@ -182,7 +169,7 @@ const FAVS = {
 function fav(kind, cls) {
   const f = FAVS[kind] || FAVS.newtab;
   if (f.img) {
-    return `<span class="${cls}" aria-hidden="true"><img src="${ICON_32}" alt="" width="14" height="14" /></span>`;
+    return `<span class="${cls}" aria-hidden="true"><img src="${STOW_ICON}" alt="" width="14" height="14" /></span>`;
   }
   const style = `background:${f.bg};color:${f.fg};${f.fs ? `font-size:${f.fs}px;` : ''}`;
   return `<span class="${cls}" aria-hidden="true" style="${style}">${f.text}</span>`;
@@ -267,7 +254,7 @@ function chromeHTML(live, reset = false) {
         <span class="sd-url__star">${IC.star}</span>
       </span>
       <span class="sd-tb">${IC.puzzle}</span>
-      <span class="sd-tb sd-tb--stow"${live && !reset ? ' data-stow-btn' : ''}><span class="sd-hover"${live && !reset ? ' data-stow-hover' : ''}></span><img src="${ICON_32}" alt="" aria-hidden="true" width="18" height="18" /></span>
+      <span class="sd-tb sd-tb--stow"${live && !reset ? ' data-stow-btn' : ''}><span class="sd-hover"${live && !reset ? ' data-stow-hover' : ''}></span><img src="${STOW_ICON}" alt="" aria-hidden="true" width="18" height="18" /></span>
       <span class="sd-profile">S</span>
       <span class="sd-tb">${IC.menu}</span>
     </div>
@@ -360,103 +347,20 @@ function newTabHTML() {
 
 /* ---------- Stow library (real UI) ---------- */
 
-function rowHTML(tab, d) {
-  return `<div class="sd-row" data-r data-d="${d.toFixed(2)}">
-    <span class="sd-check"></span>
-    ${fav(tab.fav, 'sd-fav')}
-    <span class="sd-title">${tab.title}</span>
-    <span class="sd-domain">${tab.domain}</span>
-    <span class="sd-rowactions">${IC.pin}${IC.trash}</span>
-  </div>`;
-}
-
-function stackHTML({ name, color, tabs, open = true, fresh = false, base, rowBase = base, live = true, kind = 'all' }) {
-  const rows = open ? `<div class="sd-tabs-list">${tabs.map((tab, i) => rowHTML(tab, rowBase + i * 0.035)).join('')}</div>` : '';
-  const actions = live && kind === 'all' && fresh ? ' data-restore-actions' : '';
-  const restore = live && kind === 'all' && fresh ? ' data-restore-all' : '';
-  return `<section class="sd-stack"${live ? ' data-r' : ''} data-d="${base.toFixed(2)}">
-    <div class="sd-stackhead">
-      ${fresh ? `<span class="sd-fresh"${live ? ' data-fresh' : ''}></span>` : ''}
-      <span class="sd-check"></span>
-      <span class="sd-chev">${open ? IC.chev : IC.chevRight}</span>
-      <span class="sd-stacktitle">${name}</span>
-      <span class="sd-stackmeta"><span class="sd-rail__dot" style="--g:${color}"></span>${tabs.length} tabs</span>
-      <span class="sd-stackactions"${actions}>
-        <span class="sd-restoreall"${restore}>Restore all</span>
-        <span class="sd-ellipsis">${IC.ellipsis}</span>
-      </span>
-    </div>
-    ${rows}
-  </section>`;
+function extensionFrame(name, width, height, attributes = '') {
+  return `<picture class="sd-capture" ${attributes} aria-hidden="true">
+    <source media="(prefers-color-scheme: light)" srcset="assets/demo-${name}-light.webp" />
+    <img src="assets/demo-${name}-dark.webp" width="${width}" height="${height}" alt="" />
+  </picture>`;
 }
 
 function libraryHTML() {
-  const [trip, work, shop] = LISTS;
   return `<div class="sd-lib" data-lib>
-    <header class="sd-top">
-      <div class="sd-brand">
-        <img src="${ICON_32}" alt="" aria-hidden="true" width="20" height="20" />
-        <span class="sd-brand__name">stow</span>
-        <span class="sd-brand__ver">v0.1.0</span>
-      </div>
-      <div class="sd-search" data-search>
-        <span class="sd-search__prompt">&gt;</span>
-        <span class="sd-search__text">
-          <span class="sd-search__ph" data-ph>Search ${TOTAL_TABS} tabs…</span>
-          <span class="sd-search__q" data-qtext></span>
-          <span class="sd-search__caret"></span>
-        </span>
-        <span class="sd-search__kbd">/</span>
-      </div>
-      <span class="sd-stowbtn">
-        <span class="sd-stowbtn__main">${IC.arrowDown}Stow this window</span>
-        <span class="sd-stowbtn__split">${IC.chev}</span>
-      </span>
-    </header>
-    <aside class="sd-rail">
-      <div class="sd-rail__group">
-        <div class="sd-rail__label">views<span>3</span></div>
-        <div class="sd-rail__item is-on">${IC.layers}<span>All tabs</span><b>${TOTAL_TABS}</b></div>
-        <div class="sd-rail__item">${IC.pin}<span>Pinned</span><b>2</b></div>
-        <div class="sd-rail__item">${IC.trash}<span>Archive</span><b>9</b></div>
-      </div>
-      <div class="sd-rail__group">
-        <div class="sd-rail__label">lists<span>3</span></div>
-        ${LISTS.map(
-          (list) => `<div class="sd-rail__stack"><span class="sd-rail__dot" style="--g:${list.color}"></span><span>${list.name}</span><b>${list.tabs.length}</b></div>`,
-        ).join('')}
-      </div>
-      <div class="sd-rail__foot">
-        <div class="sd-rail__privacy">${IC.shield}<span>On this device only</span></div>
-      </div>
-    </aside>
-    <main class="sd-main">
-      <div class="sd-reading">
-        <div class="sd-pagehead" data-r data-d="5.08">
-          <p class="sd-pagetitle">All tabs</p>
-          <p class="sd-pagemuted" data-status>${TOTAL_TABS} tabs · 3 lists</p>
-        </div>
-        <div class="sd-lists">
-          <div class="sd-layer sd-layer--all">
-            ${stackHTML({ name: trip.name, color: trip.color, tabs: trip.tabs, fresh: true, base: 5.16, rowBase: 5.24 })}
-            ${stackHTML({ name: work.name, color: work.color, tabs: work.tabs, open: false, base: 5.26 })}
-            ${stackHTML({ name: shop.name, color: shop.color, tabs: shop.tabs, open: false, base: 5.34 })}
-          </div>
-          <div class="sd-layer sd-layer--res">
-            ${stackHTML({ name: trip.name, color: trip.color, tabs: [LAYER_RESULT[0]], base: 5.2, rowBase: 5.3 })}
-            ${stackHTML({ name: work.name, color: work.color, tabs: [LAYER_RESULT[1]], base: 5.3, rowBase: 5.4 })}
-          </div>
-        </div>
-      </div>
-    </main>
-    <footer class="sd-status">
-      <span class="sd-status__local"><i></i>Local</span>
-      <b>~/stow</b>
-      <span>${TOTAL_TABS} tabs</span>
-      <span>3 lists</span>
-      <span class="sd-hints"><span><kbd>/</kbd> search</span><span><kbd>↵</kbd> restore</span></span>
-    </footer>
-    <div class="sd-toast" data-toast-lib>Restored ${trip.tabs.length} tabs · ${trip.name}</div>
+    ${extensionFrame('library', 1280, 640)}
+    ${extensionFrame('search', 1280, 640, 'data-search-frame')}
+    ${extensionFrame('restore', 1280, 640, 'data-restore-frame')}
+    <span class="sd-click-area sd-click-area--search" data-search></span>
+    <span class="sd-click-area sd-click-area--restore" data-restore-all></span>
   </div>`;
 }
 
@@ -464,11 +368,18 @@ function libraryHTML() {
 
 const CAPTIONS = [
   { text: "40 tabs open. 3 you're using.", from: 0.06, to: 2.15 },
-  { text: 'One click. Clean window.', from: 3.45, to: 4.95 },
+  { text: 'Stow this window.', from: 3.45, to: 4.95 },
   { text: 'Nothing lost.', from: 5.1, to: 6.95 },
   { text: 'Find anything.', from: 7, to: 9.35 },
   { text: 'Pick up where you left off.', from: 9.4, to: 10.85 },
 ];
+
+function popupHTML() {
+  return `<div class="sd-popup" data-popup>
+    ${extensionFrame('popup', 360, 211)}
+    <span class="sd-click-area sd-click-area--save" data-popup-save></span>
+  </div>`;
+}
 
 function hudHTML() {
   return `<div class="sd-hud" data-hud style="opacity:0">
@@ -489,14 +400,16 @@ const CURSOR_KEYS = [
   { t: 0, x: 980, y: 260 },
   { t: 2.0, x: 986, y: 262, cx: 1130, cy: 250 },
   { t: 2.78, x: 1193, y: 62 },
-  { t: 3.1, x: 1188, y: 68, cx: 1120, cy: 180 },
+  { t: 2.92, x: 1193, y: 62 },
+  { t: 3.5, x: 1040, y: 136 },
+  { t: 3.65, x: 1040, y: 136 },
   { t: 4.35, x: 1030, y: 300 },
   { t: 4.9, x: 980, y: 330 },
   { t: 5.6, x: 900, y: 420, cx: 700, cy: 380 },
-  { t: 6.75, x: 520, y: 96 },
+  { t: 6.75, x: 520, y: 110 },
   { t: 7.9, x: 560, y: 100, cx: 800, cy: 200 },
-  { t: 9.4, x: 1080, y: 218 },
-  { t: 9.9, x: 1078, y: 220 },
+  { t: 9.4, x: 1090, y: 235 },
+  { t: 9.9, x: 1090, y: 235 },
   { t: 10.7, x: 980, y: 330, cx: 1030, cy: 260 },
   { t: 11.4, x: 980, y: 260 },
   { t: 12, x: 980, y: 260 },
@@ -506,14 +419,15 @@ const CAM_KEYS_DESKTOP = [
   { t: 0, x: 640, y: 0, z: 2 },
   { t: 2.3, x: 636, y: 0, z: 2 },
   { t: 3.4, x: 634, y: 0, z: 2 },
-  { t: 4.15, x: 0, y: 0, z: 1 },
+  { t: 3.7, x: 634, y: 0, z: 2 },
+  { t: 4.6, x: 0, y: 0, z: 1 },
   { t: 12, x: 0, y: 0, z: 1 },
 ];
 
 const CAM_KEYS_MOBILE = [
   { t: 0, x: 840, y: 0 },
   { t: 2.6, x: 848, y: 0 },
-  { t: 3.6, x: 760, y: 110 },
+  { t: 3.65, x: 840, y: 0 },
   { t: 4.2, x: 420, y: 80 },
   { t: 5.0, x: 320, y: 80 },
   { t: 6.4, x: 320, y: 80 },
@@ -528,8 +442,9 @@ const CAM_KEYS_MOBILE = [
 
 const CLICKS = [
   { t: 2.9, x: 1193, y: 60 },
-  { t: 6.9, x: 520, y: 96 },
-  { t: 9.5, x: 1080, y: 218 },
+  { t: 3.55, x: 1040, y: 136 },
+  { t: 6.9, x: 520, y: 110 },
+  { t: 9.5, x: 1090, y: 235 },
 ];
 
 function cursorAt(t) {
@@ -573,7 +488,7 @@ function liveHTML() {
           ${newTabHTML()}
           ${libraryHTML()}
         </div>
-        <div class="sd-toast" data-toast-win style="opacity:0">Stowed ${TOTAL_TABS} tabs · 3 lists</div>
+        ${popupHTML()}
       </div>
     </div>
     <div class="sd-ripple"></div>
@@ -615,19 +530,13 @@ function cache(root) {
     chip: root.querySelector('[data-restore-chip]'),
     flights: root.querySelector('[data-site="flights"]'),
     newtab: root.querySelector('[data-site="newtab"]'),
-    toastWin: root.querySelector('[data-toast-win]'),
-    toastLib: root.querySelector('[data-toast-lib]'),
+    popup: root.querySelector('[data-popup]'),
+    popupSave: root.querySelector('[data-popup-save]'),
+    popup: root.querySelector('[data-popup]'),
+    searchFrame: root.querySelector('[data-search-frame]'),
+    restoreFrame: root.querySelector('[data-restore-frame]'),
     urlPage: root.querySelector('[data-url-page]'),
     urlLib: root.querySelector('[data-url-lib]'),
-    reveals: all('[data-r]').map((node) => ({ node, at: Number(node.dataset.d) })),
-    fresh: root.querySelector('[data-fresh]'),
-    restoreActions: all('[data-restore-actions]'),
-    status: root.querySelector('[data-status]'),
-    search: root.querySelector('[data-search]'),
-    ph: root.querySelector('[data-ph]'),
-    qtext: root.querySelector('[data-qtext]'),
-    layerAll: root.querySelector('.sd-layer--all'),
-    layerRes: root.querySelector('.sd-layer--res'),
     hover: root.querySelector('[data-stow-hover]'),
     stowImg: root.querySelector('[data-stow-btn] img'),
   };
@@ -668,11 +577,6 @@ export function mountStowDemo(host, options = {}) {
     visible: false,
     wantsPlayback: autoplay,
     staticFrame: false,
-    focus: false,
-    typed: -1,
-    layer: null,
-    status: '',
-    hover: false,
     count: -1,
   };
 
@@ -686,7 +590,11 @@ export function mountStowDemo(host, options = {}) {
 
   function applyTheme(value) {
     followsPage = value === 'auto';
-    root.dataset.theme = followsPage ? pageTheme() : value;
+    const theme = followsPage ? pageTheme() : value;
+    root.dataset.theme = theme;
+    for (const source of root.querySelectorAll('.sd-capture source')) {
+      source.media = theme === 'light' ? 'all' : 'not all';
+    }
   }
 
   function render(t) {
@@ -708,59 +616,29 @@ export function mountStowDemo(host, options = {}) {
 
     // 3 — the strip drains into the toolbar icon, right to left
     for (const { node, i } of els.messTabs) {
-      const start = 3 + (TOTAL_TABS - 1 - i) * STAGGER_MESS;
+      const start = 3.55 + (TOTAL_TABS - 1 - i) * STAGGER_MESS;
       const p = easeOut(seg(t, start, start + 0.26));
       node.style.opacity = String(1 - p);
       node.style.transform = `translate3d(0, ${(-9 * p).toFixed(1)}px, 0) scale(${(1 - 0.06 * p).toFixed(3)})`;
     }
 
     // 3 — the one tab the window keeps, then the library opens in it
-    els.libtab.style.opacity = String(win(t, 3.94, 4.04));
+    els.libtab.style.opacity = String(win(t, 4.34, 4.44));
     els.libtab.classList.toggle('is-stow', t >= T_CUT);
-    els.libtab.classList.toggle('is-active', t >= 3.94);
+    els.libtab.classList.toggle('is-active', t >= 4.34);
 
     // 3 — the flights tab closes, the new-tab page is what is left
-    const clean = win(t, 3.86, 4.02);
+    const clean = win(t, 4.25, 4.43);
     els.flights.style.opacity = String(1 - clean);
     els.newtab.style.opacity = String(clean);
 
     // 3 — the plus button follows the strip
-    els.plus.style.transform = `translate3d(${t >= 4 ? PLUS_LIB : PLUS_PAGE}px,0,0)`;
-    els.plus.style.opacity = String(1 - win(t, 3.9, 4.0) * (1 - win(t, 4.0, 4.1)));
+    els.plus.style.transform = `translate3d(${t >= 4.4 ? PLUS_LIB : PLUS_PAGE}px,0,0)`;
+    els.plus.style.opacity = String(1 - win(t, 4.3, 4.4) * (1 - win(t, 4.4, 4.5)));
 
-    // 5 — search focuses, types, and the lists narrow to the matches
-    const focus = t >= 6.9 && t < 10.6;
-    if (focus !== state.focus) {
-      els.search.classList.toggle('is-focus', focus);
-      state.focus = focus;
-    }
-    const typed = Math.round(seg(t, 7, 7.78) * QUERY.length);
-    if (typed !== state.typed) {
-      els.qtext.textContent = QUERY.slice(0, typed);
-      els.ph.style.opacity = typed ? '0' : '1';
-      state.typed = typed;
-    }
-    const matched = t >= 7.9;
-    if (matched !== state.layer) {
-      els.layerAll.style.opacity = matched ? '0' : '1';
-      els.layerRes.style.opacity = matched ? '1' : '0';
-      state.layer = matched;
-    }
-    const status = matched ? '2 matches in 2 lists' : `${TOTAL_TABS} tabs · 3 lists`;
-    if (status !== state.status) {
-      if (els.status) els.status.textContent = status;
-      state.status = status;
-    }
-
-    // 4 — the Trip list settles in with the accent wash
-    els.fresh.style.opacity = String(win(t, 5.25, 5.75) * (1 - easeInOut(seg(t, 6.4, 6.9))));
-
-    // 6 — Restore all comes alive under the cursor
-    const hover = win(t, 9.05, 9.3) * (1 - win(t, 9.95, 10.15)) > 0.5;
-    if (hover !== state.hover) {
-      for (const node of els.restoreActions) node.classList.toggle('is-hover', hover);
-      state.hover = hover;
-    }
+    // Switch between captures from the real extension at the search and restore beats.
+    els.searchFrame.style.opacity = String(win(t, 7.55, 7.85));
+    els.restoreFrame.style.opacity = String(win(t, 9.85, 10.04));
 
     // 6 — the Trip list pops back into the strip
     for (const { node, i } of els.restored) {
@@ -771,22 +649,12 @@ export function mountStowDemo(host, options = {}) {
     }
     els.chip.style.opacity = String(easeOut(seg(t, 9.5, 9.8)));
 
-    // toasts: the window one, then the library one
-    const toastIn = win(t, 3.98, 4.22);
-    els.toastWin.style.opacity = String(toastIn * (1 - easeIn(seg(t, 4.86, 5))));
-    els.toastWin.style.transform = `translate3d(0, ${(6 * (1 - toastIn)).toFixed(1)}px, 0)`;
-    els.toastLib.style.opacity = String(win(t, 9.62, 9.86) * (1 - easeIn(seg(t, 10.55, 10.8))));
+    // The toolbar opens the popup, then its window action starts the save.
+    els.popup.style.opacity = String(win(t, 2.9, 3.04) * (1 - win(t, 3.55, 3.72)));
 
     // 2/4 — the address bar stops being a site and becomes Stow
-    els.urlPage.style.opacity = String(1 - win(t, 3.92, 4.02));
+    els.urlPage.style.opacity = String(1 - win(t, 4.34, 4.44));
     els.urlLib.style.opacity = String(win(t, 4.98, 5.06));
-
-    // 4 — the library content staggers in
-    for (const { node, at } of els.reveals) {
-      const p = easeOut(seg(t, at, at + 0.44));
-      node.style.opacity = String(p);
-      node.style.transform = `translate3d(0, ${(5 * (1 - p)).toFixed(2)}px, 0)`;
-    }
 
     // 1/2 — the icon takes the click
     els.hover.style.opacity = String(0.12 * win(t, 2.02, 2.3) * (1 - win(t, 3.1, 3.4)));
@@ -796,7 +664,9 @@ export function mountStowDemo(host, options = {}) {
     // HUD: the count climbs to forty, then falls to zero
     els.hud.style.opacity = String(win(t, 0, 0.22) * (1 - easeIn(seg(t, 10.6, 10.85))));
     const climbed = lerp(12, TOTAL_TABS, easeOut(seg(t, 0, 1.9)));
-    const value = Math.round(climbed * (1 - easeInOut(seg(t, 3.05, 4.2))));
+    const stowed = easeInOut(seg(t, 3.55, 4.48));
+    const reopened = easeOut(seg(t, 9.55, 10.4));
+    const value = Math.round(climbed * (1 - stowed) + TRIP_TABS.length * reopened);
     if (value !== state.count) {
       els.count.textContent = String(value);
       state.count = value;
@@ -931,7 +801,7 @@ export function mountStowDemo(host, options = {}) {
   document.addEventListener('visibilitychange', syncPlayback);
 
   const mo = new MutationObserver(() => {
-    if (followsPage) root.dataset.theme = pageTheme();
+    if (followsPage) applyTheme('auto');
   });
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
@@ -992,12 +862,11 @@ function autoMount() {
   }
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', autoMount, { once: true });
-} else {
-  autoMount();
-}
-
 if (typeof window !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', autoMount, { once: true });
+  } else {
+    autoMount();
+  }
   window.StowHeroDemo = { mount: mountStowDemo, defaults: DEFAULTS };
 }

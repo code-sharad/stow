@@ -440,6 +440,50 @@ try {
     });
     const page = await context.newPage();
     await page.goto(`${localUrl}/demo.html`, { waitUntil: 'networkidle' });
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      const beats = await page.evaluate(() => {
+        const opacity = (selector) =>
+          Number(getComputedStyle(document.querySelector(selector)).opacity);
+        const clickHits = (time, selector) => {
+          window.__demo.seek(time);
+          const ripple = document.querySelector('.sd-ripple').getBoundingClientRect();
+          const target = document.querySelector(selector).getBoundingClientRect();
+          const stage = document.querySelector('.sd').getBoundingClientRect();
+          const x = ripple.x + ripple.width / 2;
+          const y = ripple.y + ripple.height / 2;
+          return [target, stage].every(
+            (box) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom,
+          );
+        };
+
+        const loaded = (selector) => document.querySelector(selector).naturalWidth > 0;
+        const icon =
+          loaded('[data-stow-btn] img') &&
+          document.querySelector('[data-stow-btn] img').currentSrc.endsWith('/assets/icon.png?v=2');
+        window.__demo.seek(3.3);
+        const popup = opacity('[data-popup]') > 0.95 && loaded('[data-popup] img');
+        const saveClick = clickHits(3.57, '[data-popup-save]');
+        window.__demo.seek(5.6);
+        const library = opacity('[data-lib]') === 1 && opacity('[data-popup]') === 0;
+        const searchClick = clickHits(6.92, '[data-search]');
+        window.__demo.seek(8.4);
+        const search = opacity('[data-search-frame]') === 1 && loaded('[data-search-frame] img');
+        const restoreClick = clickHits(9.52, '[data-restore-all]');
+        window.__demo.seek(10.6);
+        const restore =
+          opacity('[data-restore-frame]') === 1 &&
+          loaded('[data-restore-frame] img') &&
+          opacity('[data-restored="10"]') === 1 &&
+          document.querySelector('[data-count]').textContent === '11';
+        window.__demo.seek(1.6);
+        return { icon, popup, saveClick, library, searchClick, search, restoreClick, restore };
+      });
+      for (const [beat, passed] of Object.entries(beats)) {
+        if (!passed) failures.push(`player ${width}px: ${beat} beat did not render as expected`);
+      }
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.getByRole('button', { name: 'Play', exact: true }).click();
     await page.waitForFunction(() => window.__demo.isPlaying() && window.__demo.getTime() > 1.6);
     await page.getByRole('button', { name: 'Pause', exact: true }).click();

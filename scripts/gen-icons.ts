@@ -3,11 +3,8 @@ import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
- * One master for every surface: a glossy 3D archive box rendered against a
- * near-black backdrop. It arrives photographed rather than cut out, so a plain
- * downscale would carry a dark tile onto the page and into the toolbar. Key the
- * backdrop out first, then inset the subject slightly so a mark this dense does
- * not crowd the wordmark it sits next to.
+ * Use the current master for every surface and preserve its transparency.
+ * Older opaque artwork needs its backdrop keyed out before resizing.
  *
  * `assets/icon.png` is the retired flat master. It stays in the repository as
  * the previous mark; nothing renders from it.
@@ -16,6 +13,11 @@ const master = join(process.cwd(), 'assets/icon-glossy.png');
 if (!existsSync(master)) throw new Error(`Missing ${master}`);
 
 const render = (size: number, file: string) => {
+  const opaque =
+    execFileSync('magick', [master, '-format', '%[opaque]', 'info:'])
+      .toString()
+      .trim()
+      .toLowerCase() === 'true';
   const [width, height] = execFileSync('magick', [master, '-format', '%w %h', 'info:'])
     .toString()
     .trim()
@@ -32,8 +34,7 @@ const render = (size: number, file: string) => {
     [Math.floor(width / 2), height - 1],
   ];
   const inset = Math.round(size * 0.96);
-  execFileSync('magick', [
-    master,
+  const removeBackdrop = [
     '-background',
     'black',
     '-alpha',
@@ -56,6 +57,10 @@ const render = (size: number, file: string) => {
     '-blur',
     '0x1.5',
     '+channel',
+  ];
+  execFileSync('magick', [
+    master,
+    ...(opaque ? removeBackdrop : []),
     '-trim',
     '+repage',
     '-filter',

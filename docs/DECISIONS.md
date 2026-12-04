@@ -182,3 +182,7 @@ The landing page reuses its live tab-saving demo and real extension screenshots.
 pause control that holds its position when scrolled offscreen. The screenshot walkthrough pins
 only on larger screens with motion enabled. Smaller screens, reduced-motion users, and browsers
 without JavaScript get the same steps in document order.
+
+Capture landing screenshots from the built extension with fixture tabs in an isolated browser
+profile. The live demo composites those extension views with an animated browser tab strip and
+cursor. The walkthrough uses higher-resolution captures framed by the landing page.

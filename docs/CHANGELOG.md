@@ -7,7 +7,9 @@
 - Redesigned the landing page around the animated Stow walkthrough. The demo can be paused, and
   the screenshot walkthrough follows scrolling on desktop and stays static with reduced motion.
   The page uses warm paper and graphite with Stow’s orange accent, and the demo has a larger
-  responsive frame.
+  responsive frame. Refreshed the extension screenshots and updated the demo to show the
+  current toolbar popup, library search, and restore controls. The demo uses captures from the
+  built extension and the updated Stow icon.
 
 ## 0.2.0 — 2026-11-29
 

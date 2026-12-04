@@ -17,11 +17,11 @@
     <meta name="author" content="Sharad Bhadait" />
     <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)" />
-    <link rel="icon" href="assets/favicon.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="assets/icon.png" sizes="128x128" />
+    <link rel="icon" href="assets/favicon.png?v=2" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/icon.png?v=2" sizes="128x128" />
     <link rel="preload" href="assets/inter-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=16" />
-    <link rel="stylesheet" href="hero-demo.css?v=5" />
+    <link rel="stylesheet" href="styles.css?v=17" />
+    <link rel="stylesheet" href="hero-demo.css?v=7" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Stow" />
@@ -135,7 +135,7 @@
       document.documentElement.classList.add('js');
       if (location.protocol === 'file:') document.documentElement.classList.add('is-file');
     </script>
-    <script type="module" src="hero-demo.js?v=5"></script>
+    <script type="module" src="hero-demo.js?v=7"></script>
     <link rel="stylesheet" href="assets/moments/pinned-chapters/moment.css" />
     <script type="module" src="assets/moments/moments.js"></script>
     <script src="main.js?v=6" defer></script>
@@ -149,7 +149,7 @@
       <div class="head-inner">
         <a class="brand nav__logo" href="#top" aria-label="Stow home">
           <span class="brand-tile"
-            ><img src="assets/icon.png" width="24" height="24" alt=""
+            ><img src="assets/icon.png?v=2" width="24" height="24" alt=""
           /></span>
           <span class="brand-word">Stow</span>
         </a>
@@ -228,7 +228,7 @@
               class="hero-demo"
               data-stow-demo
               role="img"
-              aria-label="A browser with forty crowded tabs. The Stow icon collapses them into a clean window, the library opens on three lists, a search for flights finds two lists, and the Trip list restores into the tab strip."
+              aria-label="A browser with forty crowded tabs. The Stow toolbar popup saves the window, the library opens on three lists, a search for flights finds two lists, and Restore all reopens the Trip tabs."
             >
               <picture class="hero-demo__fallback">
                 <source
@@ -268,10 +268,10 @@
                     <img
                       src="assets/popup-dark.webp"
                       width="360"
-                      height="274"
+                      height="284"
                       loading="lazy"
                       decoding="async"
-                      alt="Stow's popup with a button to stow the current window, a link to open the library, and recent lists."
+                      alt="Stow’s toolbar popup showing Stow this window, Open library, and three recent lists."
                     />
                   </picture>
                 </figure>
@@ -293,7 +293,7 @@
                     <img
                       src="assets/search-step-dark.webp"
                       width="720"
-                      height="520"
+                      height="440"
                       loading="lazy"
                       decoding="async"
                       alt="Searching Stow for web and finding four matching tabs across the Docs and Build lists."
@@ -318,10 +318,10 @@
                     <img
                       src="assets/restore-step-dark.webp"
                       width="720"
-                      height="520"
+                      height="440"
                       loading="lazy"
                       decoding="async"
-                      alt="A saved tab selected in Stow's library, with the bulk bar showing Restore, Restore in new window, Move to, Group into new list, and Delete."
+                      alt="A selected tab with Restore and Restore in new window in the library’s selection bar."
                     />
                   </picture>
                 </figure>
@@ -431,7 +431,7 @@
         <div class="foot-brand">
           <a class="brand brand--foot" href="#top" aria-label="Stow home">
             <span class="brand-tile"
-              ><img src="assets/icon.png" width="20" height="20" loading="lazy" alt=""
+              ><img src="assets/icon.png?v=2" width="20" height="20" loading="lazy" alt=""
             /></span>
             <span class="brand-word">Stow</span>
           </a>

@@ -92,6 +92,7 @@ const shoot = async (name, viewport, scheme) => {
     },
     { at: STATIC_AT, width: viewport.width, height: viewport.height },
   );
+  await page.locator('[data-stow-btn] img').evaluate((icon) => icon.decode());
   await page.waitForTimeout(400);
   await save(name, await page.locator('#stage').screenshot());
   await page.close();

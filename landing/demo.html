@@ -195,8 +195,8 @@
         }
       }
     </style>
-    <link rel="icon" href="assets/favicon.png" sizes="32x32" type="image/png" />
-    <link rel="stylesheet" href="hero-demo.css?v=5" />
+    <link rel="icon" href="assets/favicon.png?v=2" sizes="32x32" type="image/png" />
+    <link rel="stylesheet" href="hero-demo.css?v=7" />
   </head>
   <body class="js">
     <div class="wrap">
@@ -212,7 +212,7 @@
           data-stow-demo
           data-manual
           role="img"
-          aria-label="A browser with forty crowded tabs. The Stow icon collapses them into a clean window, the library opens on three lists, a search for flights finds two lists, and the Trip list restores into the tab strip."
+          aria-label="A browser with forty crowded tabs. The Stow toolbar popup saves the window, the library opens on three lists, a search for flights finds two lists, and Restore all reopens the Trip tabs."
         ></div>
       </div>
 
@@ -282,7 +282,7 @@
     </div>
 
     <script type="module">
-      import { mountStowDemo } from './hero-demo.js?v=5';
+      import { mountStowDemo } from './hero-demo.js?v=7';
 
       const host = document.getElementById('stage');
       const seek = document.getElementById('seek');

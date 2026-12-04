@@ -114,4 +114,5 @@ Verify: `pnpm check:release-version`, `pnpm verify`, `pnpm verify:e2e`.
 Edit the static page in `landing/index.html` and `landing/styles.css`. The live hero and the
 standalone player in `landing/demo.html` share `landing/hero-demo.js` and `landing/hero-demo.css`.
 The screenshot walkthrough uses the pinned-chapters module under `landing/assets/moments/`.
+For screenshot and demo frame capture commands, see [the hero demo guide](../../landing/HERO-DEMO.md).
 Run `pnpm check:landing` for responsive layout, accessibility, SEO, and playback checks.
