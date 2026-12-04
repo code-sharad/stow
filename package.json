@@ -62,10 +62,10 @@
     "icons": "tsx scripts/gen-icons.ts"
   },
   "dependencies": {
-    "@tanstack/react-virtual": "^3.14.27",
+    "@tanstack/react-virtual": "^3.14.28",
     "dexie": "^4.4.7",
     "fractional-indexing": "^4.0.0",
-    "lucide-react": "^1.77.0",
+    "lucide-react": "^1.83.0",
     "minisearch": "^7.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
