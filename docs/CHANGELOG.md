@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Redesigned the landing page around the animated Stow walkthrough. The demo can be paused, and
+  the screenshot walkthrough follows scrolling on desktop and stays static with reduced motion.
+  The page uses warm paper and graphite with Stow’s orange accent, and the demo has a larger
+  responsive frame.
+
 ## 0.2.0 — 2026-11-29
 
 ### Changed

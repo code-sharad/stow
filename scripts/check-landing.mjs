@@ -98,7 +98,9 @@ try {
           loaded: image.complete && image.naturalWidth > 0,
         })),
         font: getComputedStyle(document.body).fontFamily,
-        shots: document.querySelectorAll('.hero-shot img, .step-media img').length,
+        demoWidth: document.querySelector('.hero-shot [data-stow-demo]')?.clientWidth ?? 0,
+        shots: document.querySelectorAll('.hero-shot img, .step-media img, .library-shot img')
+          .length,
         missingAlt: [...document.images]
           .filter((image) => image.getAttribute('alt') === null)
           .map((image) => image.currentSrc || image.src),
@@ -117,7 +119,7 @@ try {
 
       if (metrics.overflow > 1)
         failures.push(`${width}/${scheme}: horizontal overflow ${metrics.overflow}px`);
-      if (!metrics.h1.startsWith('Close every tab.'))
+      if (!metrics.h1.startsWith('A tab manager for'))
         failures.push(`${width}/${scheme}: missing h1`);
       if (metrics.h1Count !== 1) failures.push(`${width}/${scheme}: h1 count ${metrics.h1Count}`);
       if (metrics.title !== 'Stow: a free, local-first Chrome tab manager')
@@ -129,6 +131,9 @@ try {
         failures.push(`${width}/${scheme}: description mismatch`);
       if (metrics.canonical !== canonical) failures.push(`${width}/${scheme}: canonical mismatch`);
       if (metrics.lang !== 'en') failures.push(`${width}/${scheme}: lang ${metrics.lang}`);
+      const minimumDemoWidth = width < 640 ? width * 0.9 : width <= 1024 ? 500 : 1000;
+      if (metrics.demoWidth < minimumDemoWidth)
+        failures.push(`${width}/${scheme}: demo frame is only ${metrics.demoWidth}px wide`);
       if (metrics.shots < 5) failures.push(`${width}/${scheme}: screenshots missing`);
       if (!metrics.font.includes('Inter')) failures.push(`${width}/${scheme}: Inter not active`);
       if (metrics.missingAlt.length > 0)
@@ -371,13 +376,16 @@ try {
       menu: getComputedStyle(document.querySelector('.menu-toggle')).display,
       nav: getComputedStyle(document.querySelector('.no-js-nav')).display,
       links: document.querySelectorAll('.no-js-nav a').length,
-      reveal: getComputedStyle(document.querySelector('.reveal')).opacity,
+      poster: (() => {
+        const image = document.querySelector('.hero-demo__fallback img');
+        return image?.naturalWidth > 0 && image.checkVisibility();
+      })(),
     }));
     if (nojs.menu !== 'none') failures.push(`no-js: menu toggle ${nojs.menu}`);
     if (nojs.nav !== 'flex') failures.push(`no-js: nav ${nojs.nav}`);
     if (nojs.links !== 3) failures.push(`no-js: ${nojs.links} nav links`);
-    if (nojs.reveal !== '1') failures.push(`no-js: reveal opacity ${nojs.reveal}`);
-    log(`no-js: static nav, no menu toggle, reveals visible`);
+    if (!nojs.poster) failures.push('no-js: demo poster missing');
+    log(`no-js: static nav, no menu toggle, demo poster visible`);
     await context.close();
   }
 
@@ -390,16 +398,54 @@ try {
     });
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(`${localUrl}/`, { waitUntil: 'networkidle' });
+    const stage = page.locator('[data-stow-demo]');
+    const toggle = page.getByRole('button', { name: 'Pause demo' });
+    await page.waitForFunction(
+      () => document.querySelector('[data-stow-demo]').__stowDemo.getTime() > 0,
+    );
+    await toggle.click();
+    const pausedAt = await stage.evaluate((host) => host.__stowDemo.getTime());
+
+    const walkthrough = page.locator('#how');
+    await page.waitForFunction(() => document.querySelector('#how').classList.contains('is-live'));
+    const howTop = await walkthrough.evaluate((section) => section.offsetTop);
+    await page.evaluate((top) => window.scrollTo(0, top + innerHeight * 0.8), howTop);
+    await page.waitForFunction(() =>
+      document.querySelector('#how .mo-pc__step:last-child').classList.contains('is-on'),
+    );
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.getByRole('button', { name: 'Play demo' }).click({ trial: true });
+    if ((await stage.evaluate((host) => host.__stowDemo.getTime())) !== pausedAt)
+      failures.push('motion: demo resumed after a user pause');
+    await page.getByRole('button', { name: 'Play demo' }).click();
+    await page.waitForFunction(
+      (time) => document.querySelector('[data-stow-demo]').__stowDemo.getTime() > time,
+      pausedAt,
+    );
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForFunction(
       () =>
-        [...document.querySelectorAll('.reveal')].every(
-          (element) => getComputedStyle(element).opacity === '1',
-        ),
-      undefined,
-      { timeout: 5000 },
+        !document.querySelector('[data-stow-demo]').__stowDemo.isPlaying() &&
+        !document.querySelector('#how').classList.contains('is-live'),
     );
     if (errors.length > 0) failures.push(`motion: console/requests: ${errors.join(' | ')}`);
-    log(`motion/dark reveals visible, errors=${errors.length}`);
+    log('motion: autoplay, persistent pause, resume, walkthrough chapters, and reduced motion');
+    await context.close();
+  }
+
+  if (!testingRemote) {
+    const context = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      reducedMotion: 'reduce',
+    });
+    const page = await context.newPage();
+    await page.goto(`${localUrl}/demo.html`, { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Play', exact: true }).click();
+    await page.waitForFunction(() => window.__demo.isPlaying() && window.__demo.getTime() > 1.6);
+    await page.getByRole('button', { name: 'Pause', exact: true }).click();
+    if (await page.evaluate(() => window.__demo.isPlaying()))
+      failures.push('player: pause did not stop playback');
+    log('player: explicit play and pause with reduced motion enabled');
     await context.close();
   }
 
