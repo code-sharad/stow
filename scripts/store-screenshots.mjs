@@ -1,31 +1,10 @@
-import { mkdir, readFile } from 'node:fs/promises';
-import { createServer } from 'node:http';
+import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { chromium } from '@playwright/test';
 
 const output = 'docs/store-screenshots';
-const fixture = 'http://127.0.0.1:4173';
 const viewport = { width: 1280, height: 800 };
-
-const pages = {
-  '/design-one': 'Spacing systems that scale',
-  '/design-two': 'Typography for dense interfaces',
-  '/design-three': 'Colour contrast without guessing',
-  '/read-one': 'The quiet web',
-  '/read-two': 'Notes on building small tools',
-  '/alpha-one': 'Alpha — design doc',
-  '/alpha-two': 'Alpha — pull requests',
-  '/one': 'One',
-  '/two': 'Two',
-  '/three': 'Three',
-};
-
-const server = createServer((request, response) => {
-  const title = pages[new URL(request.url ?? '/', fixture).pathname] ?? 'Fixture';
-  response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-  response.end(
-    `<!doctype html><html><head><title>${title}</title></head><body><h1>${title}</h1></body></html>`,
-  );
-});
 
 const settings = {
   toolbarClick: 'popup',
@@ -49,6 +28,7 @@ const settings = {
   autoBackup: 'off',
 };
 
+// Real pages, so the library shows believable domains instead of 127.0.0.1.
 const stacks = [
   {
     title: 'Design references',
@@ -61,22 +41,22 @@ const stacks = [
     updatedAt: 1_700_000_000_000,
     tabs: [
       {
-        url: `${fixture}/design-one`,
-        title: 'Spacing systems that scale',
+        url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout',
+        title: 'CSS grid layout',
         orderKey: 'a1',
         wasPinned: false,
         createdAt: 1_700_000_000_000,
       },
       {
-        url: `${fixture}/design-two`,
-        title: 'Typography for dense interfaces',
+        url: 'https://web.dev/articles/color-contrast',
+        title: 'Color and contrast',
         orderKey: 'a2',
         wasPinned: false,
         createdAt: 1_700_000_000_000,
       },
       {
-        url: `${fixture}/design-three`,
-        title: 'Colour contrast without guessing',
+        url: 'https://www.figma.com/blog/design-systems/',
+        title: 'Design systems that scale',
         orderKey: 'a3',
         wasPinned: false,
         createdAt: 1_700_000_000_000,
@@ -94,15 +74,15 @@ const stacks = [
     updatedAt: 1_700_000_100_000,
     tabs: [
       {
-        url: `${fixture}/read-one`,
-        title: 'The quiet web',
+        url: 'https://www.paulgraham.com/greatwork.html',
+        title: 'How to do great work',
         orderKey: 'b1',
         wasPinned: false,
         createdAt: 1_700_000_100_000,
       },
       {
-        url: `${fixture}/read-two`,
-        title: 'Notes on building small tools',
+        url: 'https://sive.rs/nowff',
+        title: 'Now',
         orderKey: 'b2',
         wasPinned: false,
         createdAt: 1_700_000_100_000,
@@ -120,15 +100,15 @@ const stacks = [
     updatedAt: 1_700_000_200_000,
     tabs: [
       {
-        url: `${fixture}/alpha-one`,
-        title: 'Alpha — design doc',
+        url: 'https://github.com/code-sharad/stow/pull/13',
+        title: 'Library shell: a quiet card catalogue',
         orderKey: 'c1',
         wasPinned: true,
         createdAt: 1_700_000_200_000,
       },
       {
-        url: `${fixture}/alpha-two`,
-        title: 'Alpha — pull requests',
+        url: 'https://github.com/code-sharad/stow/pull/14',
+        title: 'Release 0.2.0',
         orderKey: 'c2',
         wasPinned: false,
         createdAt: 1_700_000_200_000,
@@ -145,10 +125,31 @@ const backup = {
   stacks,
 };
 
+// The window being stowed in screenshot 4. Playwright fulfills these URLs
+// locally, so the tab keeps a real hostname without the capture needing network.
+const liveTabs = [
+  {
+    url: 'https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API',
+    title: 'IndexedDB API',
+  },
+  {
+    url: 'https://github.com/code-sharad/stow',
+    title: 'Stow — a local-first tab shelf',
+  },
+  {
+    url: 'https://www.figma.com/',
+    title: 'Figma',
+  },
+];
+
+const pageHtml = (title) =>
+  `<!doctype html><html><head><title>${title}</title></head><body><h1>${title}</h1></body></html>`;
+
 async function main() {
   await mkdir(output, { recursive: true });
-  await new Promise((resolve) => server.listen(4173, '127.0.0.1', resolve));
-  const browser = await chromium.launchPersistentContext('', {
+  // A fresh profile keeps the library deterministic across captures.
+  const profile = await mkdtemp(join(tmpdir(), 'stow-screenshots-'));
+  const browser = await chromium.launchPersistentContext(profile, {
     executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium',
     headless: false,
     viewport,
@@ -158,6 +159,19 @@ async function main() {
     ],
   });
   try {
+    await browser.route('**/*', async (route) => {
+      const requestUrl = route.request().url();
+      const live = liveTabs.find(
+        (tab) => requestUrl === tab.url || requestUrl.startsWith(`${tab.url}/`),
+      );
+      if (!live) return route.continue();
+      return route.fulfill({
+        status: 200,
+        contentType: 'text/html; charset=utf-8',
+        body: pageHtml(live.title),
+      });
+    });
+
     const worker = browser.serviceWorkers()[0] ?? (await browser.waitForEvent('serviceworker'));
     const extensionId = new URL(worker.url()).host;
     await worker.evaluate((value) => chrome.storage.local.set({ settings: value }), settings);
@@ -180,6 +194,8 @@ async function main() {
     await apply.click();
     await page.goto(`${base}#/`);
     await page.waitForFunction(() => document.querySelectorAll('.stack-head').length === 3);
+    const importToast = page.locator('.toast-close');
+    if (await importToast.count()) await importToast.first().click();
     await page.screenshot({ path: `${output}/2-library.png` });
 
     await page.locator('.search-input').fill('design');
@@ -187,13 +203,13 @@ async function main() {
     await page.screenshot({ path: `${output}/3-search.png` });
 
     await page.locator('.search-input').fill('');
-    for (const path of ['/one', '/two', '/three']) {
-      const tab = await browser.newPage();
-      await tab.goto(`${fixture}${path}`);
+    for (const tab of liveTabs) {
+      const open = await browser.newPage();
+      await open.goto(tab.url);
     }
     await page.bringToFront();
     await page.getByRole('button', { name: 'Stow this window' }).click();
-    await page.locator('.toast').first().waitFor();
+    await page.locator('.toast-text', { hasText: /^Stowed / }).waitFor();
     await page.screenshot({ path: `${output}/4-stow-toast.png` });
 
     await page.goto(`${base}#/settings`);
@@ -205,7 +221,7 @@ async function main() {
     if (!listing.includes('1280×800')) throw new Error('STORE_LISTING screenshot section drifted');
   } finally {
     await browser.close();
-    await new Promise((resolve) => server.close(resolve));
+    await rm(profile, { recursive: true, force: true });
   }
 }
 

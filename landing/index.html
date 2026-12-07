@@ -61,7 +61,7 @@
         "applicationSubCategory": "Tab manager",
         "operatingSystem": "ChromeOS, Linux, macOS, Windows",
         "browserRequirements": "Chrome 120+ or Firefox 140+",
-        "softwareVersion": "0.1.0",
+        "softwareVersion": "0.2.0",
         "url": "https://stow-tabs.vercel.app/",
         "downloadUrl": "https://github.com/code-sharad/stow/releases/latest",
         "license": "https://github.com/code-sharad/stow/blob/main/LICENSE",
@@ -163,9 +163,9 @@
         <div class="head-actions nav__actions">
           <a
             class="btn btn-primary btn-sm head-cta"
-            data-store-link
-            href="https://chromewebstore.google.com/search/stow"
-            >Add to Chrome</a
+            data-install-link
+            href="https://github.com/code-sharad/stow/releases/latest"
+            >Install for Chrome</a
           >
           <button
             class="menu-toggle"
@@ -195,62 +195,41 @@
       </nav>
       <a
         class="btn btn-primary nav-cta"
-        data-store-link
-        href="https://chromewebstore.google.com/search/stow"
-        >Add to Chrome</a
+        data-install-link
+        href="https://github.com/code-sharad/stow/releases/latest"
+        >Install for Chrome</a
       >
     </div>
 
     <main id="main" tabindex="-1">
-      <section class="hero hero--centred" id="top" aria-labelledby="hero-title" data-enter>
-        <div class="wrap hero-inner">
-          <div class="hero-copy">
-            <h1 id="hero-title">A tab manager for<br /> crowded browsers</h1>
-            <p class="hero-lede hero__lead">
-              Save open tabs to a searchable library and reopen them when you need them. Free for
-              Chrome and Firefox, with everything stored in your browser.
-            </p>
-            <div class="hero-actions">
-              <a
-                class="btn btn-primary"
-                data-store-link
-                href="https://chromewebstore.google.com/search/stow"
-                >Add to Chrome</a
-              >
-              <a class="btn btn-secondary" href="#how"
-                >See how Stow works <span aria-hidden="true">↓</span></a
-              >
-            </div>
-          </div>
-
-          <figure class="hero-shot hero-shot--demo hero__media app-frame" data-visual>
-            <div
-              class="hero-demo"
-              data-stow-demo
-              role="img"
-              aria-label="A browser with forty crowded tabs. The Stow icon collapses them into a clean window, the library opens on three lists, a search for flights finds two lists, and the Trip list restores into the tab strip."
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy reveal">
+          <h1 id="hero-title">Close every tab.<br />Keep every page.</h1>
+          <p class="hero-lede">
+            Forty tabs open, three you're using. Stow is a free, open-source browser extension
+            that saves your whole window as one searchable list, closes the tabs, and brings back
+            any page when you need it.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              data-install-link
+              href="https://github.com/code-sharad/stow/releases/latest"
+              >Install for Chrome</a
             >
-              <picture class="hero-demo__fallback">
-                <source
-                  media="(max-width: 1024px) and (prefers-color-scheme: light)"
-                  srcset="assets/hero-mess-mobile-light.webp"
-                />
-                <source media="(max-width: 1024px)" srcset="assets/hero-mess-mobile-dark.webp" />
-                <source media="(prefers-color-scheme: light)" srcset="assets/hero-mess-light.webp" />
-                <img
-                  src="assets/hero-mess-dark.webp"
-                  width="1440"
-                  height="810"
-                  alt="A browser window with forty open tabs, and a caption: 40 tabs open, 3 you're using."
-                />
-              </picture>
-              <p class="hero-demo__notice">
-                Serve this page over HTTP to play the live demo. Chrome blocks modules from
-                <code>file://</code>.
-              </p>
-            </div>
-            <button class="demo-toggle" type="button" data-demo-toggle hidden>Pause demo</button>
-          </figure>
+            <a class="btn btn-secondary" href="#how"
+              >See how it works <span aria-hidden="true">↓</span></a
+            >
+          </div>
+          <p class="install-note" data-install-note>
+            Chrome installs from the GitHub release in about 30 seconds.
+          </p>
+          <p class="trust-line">
+            <span>No account</span><span class="dot" aria-hidden="true">·</span>
+            <span>No cloud</span><span class="dot" aria-hidden="true">·</span>
+            <span>No tracking</span><span class="dot" aria-hidden="true">·</span>
+            <span>Works offline</span>
+          </p>
         </div>
       </section>
 
@@ -416,12 +395,30 @@
         </div>
       </section>
 
-      <section class="section closing" aria-labelledby="closing-title">
-        <div class="wrap closing-inner">
-          <h2 id="closing-title">Put your open tabs away</h2>
-          <p>Keep a copy of the window you have open. Pick it up again whenever you need it.</p>
-          <a class="btn btn-primary" data-store-link href="https://chromewebstore.google.com/search/stow">Add to Chrome</a>
-          <span class="closing-word" aria-hidden="true">Stow</span>
+      <section class="section section--tight closing" aria-labelledby="closing-title">
+        <div class="closing-inner reveal">
+          <h2 id="closing-title">Start with the window you have open.</h2>
+          <p>
+            Install Stow, save the window, and the tabs come back whenever you want them. Stow is
+            free and open source, and it works offline.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              data-install-link
+              href="https://github.com/code-sharad/stow/releases/latest"
+              >Install for Chrome</a
+            >
+          </div>
+          <p class="install-note" data-install-note>
+            Chrome installs from the GitHub release in about 30 seconds.
+          </p>
+          <p class="trust-line">
+            <span>No account</span><span class="dot" aria-hidden="true">·</span>
+            <span>No cloud</span><span class="dot" aria-hidden="true">·</span>
+            <span>No tracking</span><span class="dot" aria-hidden="true">·</span>
+            <span>Works offline</span>
+          </p>
         </div>
       </section>
     </main>
@@ -442,7 +439,7 @@
           <a href="#questions">FAQ</a>
           <a href="https://github.com/code-sharad/stow/blob/main/docs/CHANGELOG.md">Changelog</a>
         </nav>
-        <p class="foot-meta">© <span id="year">2026</span> Stow</p>
+        <p class="foot-meta">v0.2.0 · © <span id="year">2026</span> Stow</p>
       </div>
     </footer>
   </body>

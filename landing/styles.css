@@ -264,6 +264,101 @@ kbd { font: 500 .85em ui-monospace, monospace; }
 @media (max-width: 1024px) {
   .hero-shot.hero-shot--demo { width: min(100%, 540px); max-width: none; }
 }
+
+.closing p {
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.closing .hero-actions {
+  margin: 22px 0 16px;
+}
+
+p.install-note {
+  max-width: 48ch;
+  margin: 0 auto 14px;
+  color: var(--ink-3);
+  font: 500 12px/1.6 var(--font-mono);
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+}
+
+/* ---------- footer ---------- */
+
+.site-foot {
+  border-top: 1px solid var(--border);
+  padding: 28px 0 40px;
+}
+
+.foot-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  max-width: calc(var(--max) + var(--pad) * 2);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.brand--foot .brand-tile {
+  width: 24px;
+  height: 24px;
+}
+
+.brand--foot .brand-word {
+  font-size: 15px;
+}
+
+.foot-tagline {
+  color: var(--ink-3);
+  font: 11px var(--font-mono);
+}
+
+.foot-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.foot-nav a {
+  color: var(--ink-3);
+  font: 10px var(--font-mono);
+}
+
+.foot-nav a:hover {
+  color: var(--ink);
+}
+
+.foot-meta {
+  color: var(--ink-3);
+  font: 10px var(--font-mono);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1023px) {
+  :root {
+    --pad: 28px;
+  }
+
+  .hero-copy {
+    max-width: 780px;
+  }
+
+  .step {
+    grid-template-columns: 44px minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 26px;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
 @media (max-width: 767px) {
   :root { --nav: 58px; }
   .head-inner { display: flex; justify-content: space-between; gap: 8px; }

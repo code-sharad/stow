@@ -2,22 +2,27 @@
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // The extension is not in the stores yet. These are store search links;
-  // swap them for the published listing URLs when they exist.
-  const stores = {
-    chrome: {
-      label: 'Add to Chrome',
-      href: 'https://chromewebstore.google.com/search/stow',
-    },
+  // Stow is live on Mozilla Add-ons. The Chrome Web Store listing is not live
+  // yet, so Chrome installs from the GitHub release instead of a store search.
+  const install = {
     firefox: {
       label: 'Add to Firefox',
-      href: 'https://addons.mozilla.org/firefox/search/?q=stow',
+      href: 'https://addons.mozilla.org/en-US/firefox/addon/stow/',
+      note: 'One-click install from Mozilla Add-ons.',
+    },
+    chrome: {
+      label: 'Install for Chrome',
+      href: 'https://github.com/code-sharad/stow/releases/latest',
+      note: 'Chrome installs from the GitHub release in about 30 seconds.',
     },
   };
-  const store = /Firefox\//.test(navigator.userAgent) ? stores.firefox : stores.chrome;
-  for (const link of document.querySelectorAll('[data-store-link]')) {
-    link.href = store.href;
-    link.textContent = store.label;
+  const chosen = /Firefox\//.test(navigator.userAgent) ? install.firefox : install.chrome;
+  for (const link of document.querySelectorAll('[data-install-link]')) {
+    link.href = chosen.href;
+    link.textContent = chosen.label;
+  }
+  for (const note of document.querySelectorAll('[data-install-note]')) {
+    note.textContent = chosen.note;
   }
 
   const header = document.querySelector('.site-head');

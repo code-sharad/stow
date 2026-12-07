@@ -6,21 +6,22 @@ file records the shipped copy, screenshots, and checks.
 
 ## Job
 
-One page, one decision: add Stow from the browser's extension store.
+One page, one decision: install Stow.
 
 - Audience: people with 30–300 tabs open who want to clear them without losing the work.
 - Promise: close the tabs, keep the work, keep it local.
-- Primary CTA: **Add to Chrome** / **Add to Firefox** — a browser-aware store link in the hero,
-  header, and mobile panel.
-- Secondary CTA: **View source**.
+- Primary CTA: **Install for Chrome** / **Add to Firefox** — browser-aware. Firefox goes to the
+  live Mozilla Add-ons listing; Chrome goes to the latest GitHub release because the Chrome Web
+  Store listing is not live yet. A one-line install note sits under the hero and closing buttons.
+- Secondary CTA: **See how it works ↓**.
 - Non-goals: account creation, newsletter, pricing, testimonials, comparison tables, AI claims.
 
 ## Page flow
 
 ```text
-header: stow · how it works · features · questions · [Add to Chrome / Firefox]
+header: stow · how it works · features · questions · [Install for Chrome / Add to Firefox]
 hero:   Close every tab. / Keep every page.
-        centered copy · store CTA + view source · one trust line
+        centered copy · install CTA + install note · one trust line
         full-width live 12s hero demo (real UI, no video, one caption)
 benefits: three columns — only the tabs you're using / a lighter browser / nothing lost
         (outcome strip between the demo and how-it-works)
@@ -29,7 +30,7 @@ how:    three rows — Stow / Find / Restore, each with a real UI capture
 features: six-cell grid — Capture / Search / Organize / Restore / Import-export / Keyboard
 questions: six-question list — Stow vs Chrome, saving all tabs, tab groups, sync, uninstalling,
         importing an OneTab list (matches the FAQPage JSON-LD word for word)
-footer: stow · local-first tab manager · source · questions · changelog · v0.1.0
+footer: stow · local-first tab manager · source · questions · changelog · v0.2.0
 ```
 
 The ordering is deliberate: the questions section sits between features and the closing call to
@@ -47,10 +48,10 @@ Keep labels lowercase and prose in sentence case. Use **list**, not "stack", in 
 
 - Brand: `stow`
 - Desktop nav: `how it works`, `features`, `questions`
-- CTA: `Add to Chrome` / `Add to Firefox` — browser-aware; the store link is in the header,
-  hero, and mobile panel. The extension is not listed yet, so `main.js` points at the Chrome
-  Web Store and Firefox Add-ons search results until the two published listing URLs are set.
-- Mobile: `menu` / `close`, panel with numbered links, full-width store CTA
+- CTA: `Install for Chrome` / `Add to Firefox` — browser-aware; the install link is in the header,
+  hero, and mobile panel. Firefox points at `https://addons.mozilla.org/en-US/firefox/addon/stow/`;
+  Chrome points at the latest GitHub release because the Chrome Web Store listing is not live.
+- Mobile: `menu` / `close`, panel with numbered links, full-width install CTA
 
 ### Hero
 
@@ -73,16 +74,20 @@ Keep labels lowercase and prose in sentence case. Use **list**, not "stack", in 
   title cannot hold.
 - Layout: centered copy above the full-width demo; no right-column illustration and no labels
   around the animation.
-- Primary: `Add to Chrome` / `Add to Firefox`
+- Primary: `Install for Chrome` / `Add to Firefox`
 - Secondary: `See how it works ↓` — links to `#how`. It used to be `View source ↗`, which competed
   with the install button for a decision nobody makes on a landing page; the source link lives in
   the footer nav instead.
+- Install note: `Chrome installs from the GitHub release in about 30 seconds.` — a muted
+  `p.install-note` between the buttons and the trust line. Firefox swaps it for `One-click install
+  from Mozilla Add-ons.` This is the honest answer to the extra Chrome step; do not hide it.
 - Trust line: `No account · No cloud · No tracking · Works offline` — one row, not two. It used to
   be a four-clause line plus a compatibility line under it, eight small claims in a stack where the
   lede already says `free, open-source`. `No subscription` became `Works offline`, which is the
   claim nothing else on the page makes and the one Firefox users check first. The version numbers
-  stay in the FAQ (`Chrome 120+`, `Firefox 140+`), and `main.js` still rewrites the header button to
-  `Add to Firefox` when it detects Firefox, so a Firefox visitor is not reading a Chrome-only page.
+  stay in the FAQ (`Chrome 120+`, `Firefox 140+`), and `main.js` rewrites the button to
+  `Add to Firefox` and its note when it detects Firefox, so a Firefox visitor is not reading a
+  Chrome-only page.
 
 ### Benefits strip
 
@@ -235,15 +240,16 @@ The page now runs hero → benefits → how → features → questions → closi
 - H2: `Start with the window you have open.`
 - Body: `Install Stow, save the window, and the tabs come back whenever you want them. Free, open
   source, and it works offline.`
-- One button (`data-store-link`, so Firefox gets its own label), then the trust line again.
-  The closing trust line carries the same four clauses as the hero's.
+- One button (`data-install-link`, so Firefox gets its own label and URL), an install note
+  (`data-install-note`), then the trust line again. The closing trust line carries the same four
+  clauses as the hero's.
 - Why it exists: the review's last note was that a hesitant visitor reaching the bottom of the
   page had no button and no reason to scroll back up. It repeats the hero's promise and nothing
   else — no new claims.
 
 ## Footer
 
-`stow` · `free, private tab manager` · `source` · `questions` · `changelog` · `v0.1.0 · © 2026 Stow`
+`stow` · `free, private tab manager` · `source` · `questions` · `changelog` · `v0.2.0 · © 2026 Stow`
 
 ## Screenshots
 
