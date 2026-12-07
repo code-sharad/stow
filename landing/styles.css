@@ -839,6 +839,15 @@ h1 {
   margin: 22px 0 16px;
 }
 
+p.install-note {
+  max-width: 48ch;
+  margin: 0 auto 14px;
+  color: var(--ink-3);
+  font: 500 12px/1.6 var(--font-mono);
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+}
+
 /* ---------- footer ---------- */
 
 .site-foot {

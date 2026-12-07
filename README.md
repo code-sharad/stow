@@ -35,6 +35,26 @@ for the short version.
 
 ## Install
 
+### Firefox
+
+Stow is on [Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/stow/). Choose
+**Add to Firefox**. Requires Firefox 140+, or Firefox for Android 142+.
+
+To build the signed-ready package from source instead:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm zip:firefox     # writes .output/stow-0.2.0-firefox.zip
+```
+
+Then open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select
+`.output/firefox-mv3/manifest.json`.
+
+The Firefox build targets Manifest V3 with `browser_specific_settings.gecko.id`
+`stow-tabs@code-sharad.github.io`, and declares `data_collection_permissions.required: ["none"]`.
+
+### Chrome
+
 Stow is not in the Chrome Web Store yet. Install the current build from the
 [latest release](https://github.com/code-sharad/stow/releases/latest):
 
@@ -43,21 +63,6 @@ Stow is not in the Chrome Web Store yet. Install the current build from the
 3. Choose **Load unpacked** and select the unzipped folder.
 
 Requires Chrome 123+ or another Manifest V3 Chromium browser.
-
-### Firefox
-
-Firefox is not in the add-on store yet either. Build the signed-ready package from source:
-
-```bash
-pnpm install --frozen-lockfile
-pnpm zip:firefox     # writes .output/stow-0.2.0-firefox.zip
-```
-
-Then open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select
-`.output/firefox-mv3/manifest.json`. Requires Firefox 140+, or Firefox for Android 142+.
-
-The Firefox build targets Manifest V3 with `browser_specific_settings.gecko.id`
-`stow-tabs@code-sharad.github.io`, and declares `data_collection_permissions.required: ["none"]`.
 
 ## Develop
 

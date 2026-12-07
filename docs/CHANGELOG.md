@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The landing page sends Firefox visitors to the live Mozilla Add-ons listing and Chrome visitors
+  to the latest GitHub release, with a one-line install note, instead of a Chrome Web Store search
+  page. The README and landing copy deck now record the Firefox listing.
+- Store screenshots use realistic page titles and domains instead of `127.0.0.1` fixture URLs.
+
+### Fixed
+
+- The landing page footer and structured data report v0.2.0 instead of v0.1.0.
+
 ## 0.2.0 — 2026-11-29
 
 ### Changed
