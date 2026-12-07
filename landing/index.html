@@ -1,8 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-buttons="tonal">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
     <meta name="color-scheme" content="dark light" />
     <title>Stow: a free, local-first Chrome tab manager</title>
     <link rel="canonical" href="https://stow-tabs.vercel.app/" />
@@ -18,8 +20,8 @@
     <link rel="icon" href="assets/favicon.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="assets/icon.png" sizes="128x128" />
     <link rel="preload" href="assets/inter-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=13" />
-    <link rel="stylesheet" href="hero-demo.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=16" />
+    <link rel="stylesheet" href="hero-demo.css?v=5" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Stow" />
@@ -133,28 +135,32 @@
       document.documentElement.classList.add('js');
       if (location.protocol === 'file:') document.documentElement.classList.add('is-file');
     </script>
-    <script type="module" src="hero-demo.js?v=4"></script>
-    <script src="main.js?v=5" defer></script>
+    <script type="module" src="hero-demo.js?v=5"></script>
+    <link rel="stylesheet" href="assets/moments/pinned-chapters/moment.css" />
+    <script type="module" src="assets/moments/moments.js"></script>
+    <script src="main.js?v=6" defer></script>
   </head>
   <body>
+    <!-- Software. Centred hero, warm paper and graphite with an orange accent, centred navigation, tonal buttons,
+         paired surfaces, pinned chapters, wordmark close, column footer. Inter is bundled. -->
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-head" role="banner">
+    <header class="site-head nav nav--centre" role="banner">
       <div class="head-inner">
-        <a class="brand" href="#top" aria-label="Stow home">
+        <a class="brand nav__logo" href="#top" aria-label="Stow home">
           <span class="brand-tile"
             ><img src="assets/icon.png" width="24" height="24" alt=""
           /></span>
-          <span class="brand-word">stow</span>
+          <span class="brand-word">Stow</span>
         </a>
 
         <nav class="site-nav" aria-label="Sections">
-          <a class="nav-link" href="#how">how it works</a>
-          <a class="nav-link" href="#features">features</a>
-          <a class="nav-link" href="#questions">questions</a>
+          <a class="nav-link" href="#how">How it works</a>
+          <a class="nav-link" href="#features">Features</a>
+          <a class="nav-link" href="#questions">FAQ</a>
         </nav>
 
-        <div class="head-actions">
+        <div class="head-actions nav__actions">
           <a
             class="btn btn-primary btn-sm head-cta"
             data-install-link
@@ -175,17 +181,17 @@
 
     <noscript>
       <nav class="no-js-nav" aria-label="Sections">
-        <a href="#how">how it works</a>
-        <a href="#features">features</a>
-        <a href="#questions">questions</a>
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#questions">FAQ</a>
       </nav>
     </noscript>
 
     <div class="nav-panel" id="nav-panel" hidden>
       <nav aria-label="Mobile sections">
-        <a href="#how"><span aria-hidden="true">01</span>how it works</a>
-        <a href="#features"><span aria-hidden="true">02</span>features</a>
-        <a href="#questions"><span aria-hidden="true">03</span>questions</a>
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#questions">FAQ</a>
       </nav>
       <a
         class="btn btn-primary nav-cta"
@@ -225,339 +231,166 @@
             <span>Works offline</span>
           </p>
         </div>
+      </section>
 
-        <figure class="hero-shot hero-shot--demo reveal">
-          <div
-            class="hero-demo"
-            data-stow-demo
-            role="img"
-            aria-label="A browser with forty crowded tabs. The Stow icon collapses them into a clean window, the library opens on three lists, a search for flights finds two lists, and the Trip list restores into the tab strip."
-          >
-            <picture class="hero-demo__fallback">
-              <source
-                media="(max-width: 639px) and (prefers-color-scheme: light)"
-                srcset="assets/hero-mess-mobile-light.webp"
-              />
-              <source media="(max-width: 639px)" srcset="assets/hero-mess-mobile-dark.webp" />
-              <source media="(prefers-color-scheme: light)" srcset="assets/hero-mess-light.webp" />
-              <img
-                src="assets/hero-mess-dark.webp"
-                width="1440"
-                height="810"
-                alt="A browser window with forty open tabs, and a caption: 40 tabs open, 3 you're using."
-              />
+      <section class="section" id="how" data-moment="pinned-chapters" aria-labelledby="how-title">
+        <div class="wrap mo-pc__grid">
+          <div class="mo-pc__text">
+            <h2 id="how-title">From open tabs to a saved list</h2>
+            <ol class="mo-pc__steps">
+              <li class="mo-pc__step">
+                <h3>Save a window</h3>
+                <p>Stow saves eligible tabs before closing them. Pinned tabs stay open by default.</p>
+                <figure class="mo-pc__visual step-media step-media--popup">
+                  <picture>
+                    <source media="(prefers-color-scheme: light)" srcset="assets/popup-light.webp" />
+                    <img
+                      src="assets/popup-dark.webp"
+                      width="360"
+                      height="274"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Stow's popup with a button to stow the current window, a link to open the library, and recent lists."
+                    />
+                  </picture>
+                </figure>
+              </li>
+              <li class="mo-pc__step">
+                <h3>Library search</h3>
+                <p>Find saved pages by title, URL, domain, or list name. Results update as you type.</p>
+                <figure class="mo-pc__visual step-media">
+                  <picture>
+                    <source
+                      media="(max-width: 639px) and (prefers-color-scheme: light)"
+                      srcset="assets/search-mobile-light.webp"
+                    />
+                    <source media="(max-width: 639px)" srcset="assets/search-mobile-dark.webp" />
+                    <source
+                      media="(prefers-color-scheme: light)"
+                      srcset="assets/search-step-light.webp"
+                    />
+                    <img
+                      src="assets/search-step-dark.webp"
+                      width="720"
+                      height="520"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Searching Stow for web and finding four matching tabs across the Docs and Build lists."
+                    />
+                  </picture>
+                </figure>
+              </li>
+              <li class="mo-pc__step">
+                <h3>Restore your tabs</h3>
+                <p>Open a tab, a selection, or an entire list in the current window or a new one.</p>
+                <figure class="mo-pc__visual step-media">
+                  <picture>
+                    <source
+                      media="(max-width: 639px) and (prefers-color-scheme: light)"
+                      srcset="assets/restore-mobile-light.webp"
+                    />
+                    <source media="(max-width: 639px)" srcset="assets/restore-mobile-dark.webp" />
+                    <source
+                      media="(prefers-color-scheme: light)"
+                      srcset="assets/restore-step-light.webp"
+                    />
+                    <img
+                      src="assets/restore-step-dark.webp"
+                      width="720"
+                      height="520"
+                      loading="lazy"
+                      decoding="async"
+                      alt="A saved tab selected in Stow's library, with the bulk bar showing Restore, Restore in new window, Move to, Group into new list, and Delete."
+                    />
+                  </picture>
+                </figure>
+              </li>
+            </ol>
+          </div>
+          <div class="mo-pc__visuals frame"></div>
+        </div>
+      </section>
+
+      <section class="section library-section" id="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="features-title">A library for saved tabs</h2>
+            <p>Group tabs by project, pin the lists you use most, and leave specific sites out of future saves.</p>
+          </div>
+          <figure class="library-shot app-frame" data-visual>
+            <picture>
+              <source media="(max-width: 639px) and (prefers-color-scheme: light)" srcset="assets/library-mobile-light.webp" />
+              <source media="(max-width: 639px)" srcset="assets/library-mobile-dark.webp" />
+              <source media="(prefers-color-scheme: light)" srcset="assets/library-light.webp" />
+              <img src="assets/library-dark.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Stow library showing saved lists grouped by project, with a search bar and sidebar." />
             </picture>
-            <p class="hero-demo__notice">
-              Serve this page over HTTP to play the live demo. Chrome blocks modules from
-              <code>file://</code>.
-            </p>
+          </figure>
+          <div class="feature-grid">
+            <article>
+              <h3>Browser tab groups</h3>
+              <p>Save Chrome tab groups as separate lists and recreate them on restore.</p>
+            </article>
+            <article>
+              <h3>Deleted tabs</h3>
+              <p>Recover deleted items from Trash or undo a recent library action.</p>
+            </article>
+            <article>
+              <h3>Library backups</h3>
+              <p>Export a JSON backup. Import OneTab lists, bookmarks HTML, or Markdown.</p>
+            </article>
           </div>
-          <figcaption>Forty open tabs become three lists. One click, and nothing is lost.</figcaption>
-        </figure>
-      </section>
-
-      <section
-        class="section section--tight benefits-band"
-        aria-label="What changes when you stow a window"
-      >
-        <dl class="benefits">
-          <div class="benefit reveal">
-            <dt>Only the tabs you're using.</dt>
-            <dd>
-              The window you work in gets a tab strip of its own, without the thirty you saved
-              for later.
-            </dd>
-          </div>
-          <div class="benefit reveal">
-            <dt>A lighter browser.</dt>
-            <dd>
-              Stow closes the tab instead of hiding it, so the pages you put away no longer take
-              up memory (RAM).
-            </dd>
-          </div>
-          <div class="benefit reveal">
-            <dt>Nothing lost.</dt>
-            <dd>
-              Stow saves each tab's title, URL, and favicon before closing it. Bring it back in a
-              click.
-            </dd>
-          </div>
-        </dl>
-      </section>
-
-      <section class="section" id="how" aria-labelledby="how-title">
-        <div class="section-head reveal">
-          <p class="eyebrow">How it works</p>
-          <h2 id="how-title">A calmer browser in three steps.</h2>
-          <p class="section-lede">
-            Put the window away, search for the page when you need it, and stop scrolling the tab
-            strip for something you saved.
-          </p>
-        </div>
-
-        <div class="steps">
-          <article class="step reveal">
-            <p class="step-num" aria-hidden="true">01</p>
-            <div class="step-copy">
-              <h3>Save every tab in the window.</h3>
-              <p>
-                Stow saves every eligible tab as one list, then closes the window. Pinned tabs stay
-                where you put them.
-              </p>
-              <p class="step-shortcut">
-                <kbd>Alt</kbd><kbd>Shift</kbd><kbd>S</kbd> <span>save window</span>
-                <kbd>Alt</kbd><kbd>Shift</kbd><kbd>T</kbd> <span>save this tab</span>
-              </p>
-            </div>
-            <figure class="step-media step-media--popup">
-              <div class="step-frame">
-                <picture>
-                  <source media="(prefers-color-scheme: light)" srcset="assets/popup-light.webp" />
-                  <img
-                    src="assets/popup-dark.webp"
-                    width="360"
-                    height="274"
-                    loading="lazy"
-                    decoding="async"
-                    alt="Stow's popup with a button to stow the current window, a link to open the library, and recent lists."
-                  />
-                </picture>
-              </div>
-              <figcaption>One click saves the window and closes the tabs.</figcaption>
-            </figure>
-          </article>
-
-          <article class="step reveal">
-            <p class="step-num" aria-hidden="true">02</p>
-            <div class="step-copy">
-              <h3>Find any tab you saved.</h3>
-              <p>
-                All the tabs you save live in Stow, searchable by title, URL, domain, or list
-                name. The index stays in your browser, so results appear as you type.
-              </p>
-              <p class="step-shortcut">
-                <kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd> <span>open the library</span>
-              </p>
-            </div>
-            <figure class="step-media step-media--search">
-              <div class="step-frame">
-                <picture>
-                  <source
-                    media="(max-width: 639px) and (prefers-color-scheme: light)"
-                    srcset="assets/search-mobile-light.webp"
-                  />
-                  <source media="(max-width: 639px)" srcset="assets/search-mobile-dark.webp" />
-                  <source
-                    media="(prefers-color-scheme: light)"
-                    srcset="assets/search-step-light.webp"
-                  />
-                  <img
-                    src="assets/search-step-dark.webp"
-                    width="720"
-                    height="520"
-                    loading="lazy"
-                    decoding="async"
-                    alt="Searching Stow for web and finding four matching tabs across the Docs and Build lists."
-                  />
-                </picture>
-              </div>
-              <figcaption>Four matches across two lists, without opening a new tab.</figcaption>
-            </figure>
-          </article>
-
-          <article class="step reveal">
-            <p class="step-num" aria-hidden="true">03</p>
-            <div class="step-copy">
-              <h3>Bring back one tab, or the whole list.</h3>
-              <p>
-                Restore a single tab, a selection, or an entire list to the current window or a
-                new one. Remove it from Stow afterward if you like.
-              </p>
-              <p class="step-shortcut">
-                <kbd>Enter</kbd> <span>restore the selected tab</span>
-              </p>
-            </div>
-            <figure class="step-media step-media--restore">
-              <div class="step-frame">
-                <picture>
-                  <source
-                    media="(max-width: 639px) and (prefers-color-scheme: light)"
-                    srcset="assets/restore-mobile-light.webp"
-                  />
-                  <source media="(max-width: 639px)" srcset="assets/restore-mobile-dark.webp" />
-                  <source
-                    media="(prefers-color-scheme: light)"
-                    srcset="assets/restore-step-light.webp"
-                  />
-                  <img
-                    src="assets/restore-step-dark.webp"
-                    width="720"
-                    height="520"
-                    loading="lazy"
-                    decoding="async"
-                    alt="A saved tab selected in Stow's library, with the bulk bar showing Restore, Restore in new window, Move to, Group into new list, and Delete."
-                  />
-                </picture>
-              </div>
-              <figcaption>Select what you need. Restore it now, or in a new window.</figcaption>
-            </figure>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="features" aria-labelledby="features-title">
-        <div class="section-head reveal">
-          <p class="eyebrow">Features</p>
-          <h2 id="features-title">Six features that keep a library usable.</h2>
-          <p class="section-lede">
-            Saving, searching, and restoring are above. These six matter after the first week.
-          </p>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature reveal">
-            <p class="feature-label">Organize</p>
-            <h3>Shape a list around a project.</h3>
-            <p>
-              Rename it, pin it to the top, lock it so a restore won't empty it, or collapse it
-              and move on. Your structure survives restarts and updates.
-            </p>
-            <ul class="cap-list">
-              <li>Rename, pin, lock, and collapse</li>
-              <li>Reorder lists and move tabs between them</li>
-              <li>Dedupe a list in one click</li>
-            </ul>
-          </article>
-
-          <article class="feature reveal">
-            <p class="feature-label">Tab groups</p>
-            <h3>Keep Chrome's groups intact.</h3>
-            <p>
-              If you already group tabs by project, Stow keeps each group as its own list and
-              recreates the groups when you restore. Turn it off to fold everything into one
-              list.
-            </p>
-            <ul class="cap-list">
-              <li>One group, one list</li>
-              <li>Groups come back on restore</li>
-              <li>Optional, and off is fine too</li>
-            </ul>
-          </article>
-
-          <article class="feature reveal">
-            <p class="feature-label">Undo</p>
-            <h3>Nothing is deleted on the first click.</h3>
-            <p>
-              Deleting a tab in the library moves it to Trash. Every action is also reversible
-              from the undo control.
-            </p>
-            <ul class="cap-list">
-              <li>Deleted tabs wait in Trash</li>
-              <li>Keep Trash for 7, 30, or 90 days</li>
-              <li>Restore it, or empty it on purpose</li>
-            </ul>
-          </article>
-
-          <article class="feature reveal">
-            <p class="feature-label">Import / export</p>
-            <h3>Bring your existing tabs with you.</h3>
-            <p>
-              Import a OneTab list, bookmarks HTML, or Markdown. Export everything as a JSON file
-              whenever you want a copy you own.
-            </p>
-            <ul class="format-list" aria-label="Supported import formats">
-              <li>OneTab</li>
-              <li>Markdown</li>
-              <li>Bookmarks HTML</li>
-              <li>Stow JSON</li>
-            </ul>
-          </article>
-
-          <article class="feature reveal">
-            <p class="feature-label">Exceptions</p>
-            <h3>Some tabs should never move.</h3>
-            <p>
-              Name the sites Stow must leave alone, keep pinned tabs where they are, and decide
-              whether private windows count.
-            </p>
-            <ul class="cap-list">
-              <li>Never stow these sites</li>
-              <li>Leave pinned tabs open</li>
-              <li>Include private windows only if you ask</li>
-            </ul>
-          </article>
-
-          <article class="feature reveal">
-            <p class="feature-label">Keyboard</p>
-            <h3>Keep your hands on the keys.</h3>
-            <p>
-              You can drive the whole library from the keyboard, from the first save to the last
-              restore.
-            </p>
-            <dl class="shortcut-list">
-              <div><dt><kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd></dt><dd>open library</dd></div>
-              <div><dt><kbd>Ctrl</kbd>/<kbd>Cmd</kbd><kbd>K</kbd></dt><dd>commands</dd></div>
-              <div><dt><kbd>/</kbd></dt><dd>focus search</dd></div>
-              <div><dt><kbd>Enter</kbd></dt><dd>restore selected</dd></div>
-            </dl>
-          </article>
         </div>
       </section>
 
       <section class="section" id="questions" aria-labelledby="questions-title">
-        <div class="section-head reveal">
-          <p class="eyebrow">Questions</p>
-          <h2 id="questions-title">Before you move your tabs.</h2>
-          <p class="section-lede">
-            What people ask before trusting an extension with a full window of open pages.
-          </p>
-        </div>
-
-        <div class="faq">
-          <div class="faq-item reveal">
-            <h3>Is Stow a Chrome extension?</h3>
-            <p>
-              Yes. Stow is a free browser extension for Chrome 120+ and Firefox 140+, and it works
-              offline. It has no account, no cloud sync, and no analytics.
-            </p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>How do I save all open tabs in Chrome?</h3>
-            <p>
-              Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd>, or open the Stow popup and
-              save the window. Stow stores every eligible tab as one list, then closes those
-              tabs; pinned tabs stay open. Chrome's own <kbd>Ctrl</kbd> <kbd>Shift</kbd>
-              <kbd>D</kbd> bookmarks every tab but leaves them open and running.
-            </p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>How is Stow different from Chrome tab groups?</h3>
-            <p>
-              Tab groups organize tabs that are still open. Stow closes them. Each list lives in
-              the library, survives restarts, and restores a single tab, a selection, or the
-              whole list.
-            </p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>Does Stow sync my tabs to another device?</h3>
-            <p>
-              No. Lists stay in your browser's own storage. There is no Stow server, so export a
-              JSON backup and move the file yourself if you want the lists elsewhere.
-            </p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>What happens to my lists if I uninstall Stow?</h3>
-            <p>
-              Uninstalling the extension removes its storage, including every saved list. Export
-              a JSON backup before you uninstall if you want to keep them.
-            </p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>Can I import tabs I saved with OneTab?</h3>
-            <p>
-              Yes. Stow imports OneTab exports, bookmarks HTML, Markdown lists, and its own JSON
-              backups, so your existing lists can move over in one step.
-            </p>
+        <div class="wrap">
+          <h2 id="questions-title">Questions about Stow</h2>
+          <div class="faq">
+            <div class="faq-item">
+              <h3>Is Stow a Chrome extension?</h3>
+              <p>
+                Yes. Stow is a free browser extension for Chrome 120+ and Firefox 140+, and it works
+                offline. It has no account, no cloud sync, and no analytics.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h3>How do I save all open tabs in Chrome?</h3>
+              <p>
+                Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd>, or open the Stow popup and
+                save the window. Stow stores every eligible tab as one list, then closes those
+                tabs; pinned tabs stay open. Chrome's own <kbd>Ctrl</kbd> <kbd>Shift</kbd>
+                <kbd>D</kbd> bookmarks every tab but leaves them open and running.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h3>How is Stow different from Chrome tab groups?</h3>
+              <p>
+                Tab groups organize tabs that are still open. Stow closes them. Each list lives in
+                the library, survives restarts, and restores a single tab, a selection, or the
+                whole list.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h3>Does Stow sync my tabs to another device?</h3>
+              <p>
+                No. Lists stay in your browser's own storage. There is no Stow server, so export a
+                JSON backup and move the file yourself if you want the lists elsewhere.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h3>What happens to my lists if I uninstall Stow?</h3>
+              <p>
+                Uninstalling the extension removes its storage, including every saved list. Export
+                a JSON backup before you uninstall if you want to keep them.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h3>Can I import tabs I saved with OneTab?</h3>
+              <p>
+                Yes. Stow imports OneTab exports, bookmarks HTML, Markdown lists, and its own JSON
+                backups, so your existing lists can move over in one step.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -591,18 +424,20 @@
     </main>
 
     <footer class="site-foot">
-      <div class="foot-inner">
-        <a class="brand brand--foot" href="#top" aria-label="Stow home">
-          <span class="brand-tile"
-            ><img src="assets/icon.png" width="20" height="20" alt=""
-          /></span>
-          <span class="brand-word">stow</span>
-        </a>
-        <p class="foot-tagline">free, private tab manager</p>
+      <div class="wrap foot-inner">
+        <div class="foot-brand">
+          <a class="brand brand--foot" href="#top" aria-label="Stow home">
+            <span class="brand-tile"
+              ><img src="assets/icon.png" width="20" height="20" loading="lazy" alt=""
+            /></span>
+            <span class="brand-word">Stow</span>
+          </a>
+        </div>
+        <p class="foot-tagline">Free, local-first tab manager</p>
         <nav class="foot-nav" aria-label="Project">
-          <a href="https://github.com/code-sharad/stow">source</a>
-          <a href="#questions">questions</a>
-          <a href="https://github.com/code-sharad/stow/blob/main/docs/CHANGELOG.md">changelog</a>
+          <a href="https://github.com/code-sharad/stow">Source code</a>
+          <a href="#questions">FAQ</a>
+          <a href="https://github.com/code-sharad/stow/blob/main/docs/CHANGELOG.md">Changelog</a>
         </nav>
         <p class="foot-meta">v0.2.0 · © <span id="year">2026</span> Stow</p>
       </div>
